@@ -506,7 +506,7 @@ h2 {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.46;
+  opacity: 0.48;
   transition: opacity 0.3s ease;
   z-index: 5;
   overflow: visible;
@@ -586,11 +586,11 @@ h2 {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(15, 23, 42, 0.55);
+  background: rgba(15, 23, 42, 0.58);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: 16px;
   z-index: 50;
 }
 
@@ -616,35 +616,120 @@ h2 {
   margin: 14px 0 20px;
 }
 
-.lesson-demo {
-  background: #f1f5f9;
-  border: 2px dashed #94a3b8;
-  border-radius: 18px;
-  padding: 18px;
-  margin-bottom: 22px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 1.35rem;
-  font-weight: 700;
+/* Large Interactive Demonstration Modal (Levels 8–16) */
+.demo-modal-card {
+  max-width: 920px;
+  width: 95vw;
+  padding: 20px 26px 22px;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
   gap: 10px;
-  flex-wrap: wrap;
 }
 
-.demo-keycap {
-  background: #ffffff;
-  border: 2px solid #cbd5e1;
-  box-shadow: 0 4px 0 #94a3b8;
-  border-radius: 10px;
-  padding: 8px 14px;
-  color: var(--primary-dark);
-  animation: demoBounce 1.4s infinite ease-in-out;
+.demo-modal-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
 }
 
-@keyframes demoBounce {
-  0%, 100% { transform: translateY(0); background: #ffffff; }
-  50% { transform: translateY(3px); background: #ffedd5; border-color: var(--hint-orange); }
+.demo-live-badge {
+  display: inline-block;
+  background: #ffedd5;
+  color: #c2410c;
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 4px 14px;
+  border-radius: 999px;
+}
+
+.demo-modal-header h2 {
+  font-size: 1.65rem;
+}
+
+.demo-lesson-caption {
+  font-size: 1.02rem;
+  line-height: 1.4;
+  color: var(--muted);
+  margin: 0;
+  max-width: 720px;
+}
+
+.demo-step-callout {
+  background: #eff6ff;
+  border: 2px solid #bfdbfe;
+  color: #1e40af;
+  font-weight: 700;
+  font-size: 1.02rem;
+  padding: 6px 18px;
+  border-radius: 999px;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.demo-step-callout.callout-active {
+  background: #fff7ed;
+  border-color: #fdba74;
+  color: #c2410c;
+}
+
+.demo-step-callout.callout-done {
+  background: #ecfdf5;
+  border-color: #6ee7b7;
+  color: #047857;
+}
+
+/* Viewport housing the scaled miniature of the normal screen */
+.lesson-demo-viewport {
+  position: relative;
+  background: radial-gradient(circle at top, #e0edff 0%, #f0f6ff 72%);
+  border: 3px solid #cbd5e1;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: inset 0 2px 10px rgba(15, 23, 42, 0.06);
+  margin: 2px 0 4px;
+}
+
+.lesson-demo-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 960px;
+  padding: 16px 22px 58px;
+  transform-origin: top left;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  pointer-events: none;
+}
+
+.lesson-demo-stage .prompt-stage {
+  margin: 0;
+}
+
+.lesson-demo-stage .instruction-banner {
+  font-size: 1.08rem;
+  margin-bottom: 8px;
+}
+
+.lesson-demo-stage .prompt-display {
+  padding: 16px 24px;
+  min-height: 82px;
+  font-size: 2.3rem;
+}
+
+.lesson-demo-stage .key.hint-orange {
+  transition:
+    background-color 240ms ease-out,
+    box-shadow 240ms ease-out,
+    color 240ms ease-out;
+}
+
+.lesson-demo-stage .hands-overlay {
+  opacity: 0.56;
 }
 
 .modal-actions {
