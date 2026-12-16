@@ -110,7 +110,7 @@
       <div id="prompt-display" class="prompt-display" aria-live="polite"></div>
     </div>
 
-    <!-- Visual Keyboard + Floating Transparent Hands -->
+    <!-- Visual Keyboard + Articulated Biomechanical Hands Overlay -->
     <div class="keyboard-wrapper">
       <div id="keyboard" class="keyboard">
         <!-- Row 1: Numbers & Backspace -->
@@ -229,124 +229,70 @@
           <div class="key key-space" data-code="Space" data-lower=" " data-upper=" " data-special="Space">space</div>
         </div>
 
-        <!-- Floating Transparent Hands Aligned to Home Keys -->
+        <!-- Procedurally Articulated Biomechanical Hands Overlay -->
         <div id="hands-overlay" class="hands-overlay" aria-hidden="true">
-          <!-- Left Hand: Fingertip centers rest at A (44,66), S (92,48), D (140,40), F (188,50), Thumb (242,154) -->
-          <svg id="left-hand-svg" class="hand-svg left-hand-svg" viewBox="0 0 320 290">
-            <!-- Wrist & Sculpted Palm -->
-            <path
-              d="M66,282
-                 L60,244
-                 C42,226 30,196 32,162
-                 C33,144 37,134 52,130
-                 C72,124 98,118 134,118
-                 C168,118 190,124 202,136
-                 C212,146 214,166 210,188
-                 C204,218 186,238 164,250
-                 L160,282 Z"
-              class="hand-part hand-palm"
-            />
-            <!-- Subtle Palm & Knuckle Contour Lines -->
-            <path d="M56,144 C94,132 152,132 192,146" class="hand-crease" />
-            <path d="M78,194 C106,184 144,188 168,204" class="hand-crease" />
+          <svg id="hands-svg" class="hands-svg">
+            <!-- Left Hand Procedural Rig -->
+            <g id="left-hand-rig">
+              <path id="left-palm-path" class="hand-part hand-palm" />
+              <path id="left-palm-crease" class="hand-crease" />
 
-            <!-- Left Pinky -> rests on A (tip center 44, 66) -->
-            <g transform="translate(52, 146)">
-              <g class="finger-articulator" data-finger="L-pinky">
-                <path d="M-12,4 C-13,-24 -17,-58 -17,-78 C-17,-87 -12,-92 -6,-92 C0,-92 5,-87 6,-78 C8,-58 10,-24 11,4 Z" class="hand-part finger-body" />
-                <ellipse cx="-6" cy="-80" rx="6.5" ry="8" class="fingertip-pad" />
+              <g class="finger-rig" data-finger="L-pinky">
+                <path class="hand-part finger-body" />
+                <path class="joint-crease" />
+                <ellipse class="fingertip-pad" />
+              </g>
+              <g class="finger-rig" data-finger="L-ring">
+                <path class="hand-part finger-body" />
+                <path class="joint-crease" />
+                <ellipse class="fingertip-pad" />
+              </g>
+              <g class="finger-rig" data-finger="L-middle">
+                <path class="hand-part finger-body" />
+                <path class="joint-crease" />
+                <ellipse class="fingertip-pad" />
+              </g>
+              <g class="finger-rig" data-finger="L-index">
+                <path class="hand-part finger-body" />
+                <path class="joint-crease" />
+                <ellipse class="fingertip-pad" />
+              </g>
+              <g class="finger-rig" data-finger="L-thumb">
+                <path class="hand-part finger-body" />
+                <path class="joint-crease" />
+                <ellipse class="fingertip-pad" />
               </g>
             </g>
 
-            <!-- Left Ring -> rests on S (tip center 92, 48) -->
-            <g transform="translate(96, 136)">
-              <g class="finger-articulator" data-finger="L-ring">
-                <path d="M-13,4 C-13,-28 -15,-68 -14,-88 C-13,-97 -8,-102 -2,-102 C4,-102 9,-97 10,-88 C11,-68 12,-28 12,4 Z" class="hand-part finger-body" />
-                <ellipse cx="-2" cy="-88" rx="7" ry="8.5" class="fingertip-pad" />
+            <!-- Right Hand Procedural Rig -->
+            <g id="right-hand-rig">
+              <path id="right-palm-path" class="hand-part hand-palm" />
+              <path id="right-palm-crease" class="hand-crease" />
+
+              <g class="finger-rig" data-finger="R-thumb">
+                <path class="hand-part finger-body" />
+                <path class="joint-crease" />
+                <ellipse class="fingertip-pad" />
               </g>
-            </g>
-
-            <!-- Left Middle -> rests on D (tip center 140, 40) -->
-            <g transform="translate(140, 132)">
-              <g class="finger-articulator" data-finger="L-middle">
-                <path d="M-13.5,4 C-13.5,-30 -13,-72 -12,-93 C-11,-102 -6,-107 0,-107 C6,-107 11,-102 12,-93 C13,-72 13.5,-30 13.5,4 Z" class="hand-part finger-body" />
-                <ellipse cx="0" cy="-92" rx="7.5" ry="9" class="fingertip-pad" />
+              <g class="finger-rig" data-finger="R-index">
+                <path class="hand-part finger-body" />
+                <path class="joint-crease" />
+                <ellipse class="fingertip-pad" />
               </g>
-            </g>
-
-            <!-- Left Index -> rests on F (tip center 188, 50) -->
-            <g transform="translate(184, 138)">
-              <g class="finger-articulator" data-finger="L-index">
-                <path d="M-13,4 C-12,-28 -10,-68 -8,-88 C-7,-97 -2,-102 4,-102 C10,-102 15,-97 16,-88 C17,-68 15,-28 13,4 Z" class="hand-part finger-body" />
-                <ellipse cx="4" cy="-88" rx="7" ry="8.5" class="fingertip-pad" />
+              <g class="finger-rig" data-finger="R-middle">
+                <path class="hand-part finger-body" />
+                <path class="joint-crease" />
+                <ellipse class="fingertip-pad" />
               </g>
-            </g>
-
-            <!-- Left Opposable Thumb -> rests toward Space (tip center 242, 154) -->
-            <g transform="translate(198, 206)">
-              <g class="finger-articulator" data-finger="L-thumb">
-                <path d="M-14,10 C-6,-14 14,-44 30,-60 C37,-67 46,-67 52,-61 C58,-55 58,-46 51,-38 C36,-20 20,6 12,24 Z" class="hand-part finger-body" />
-                <ellipse cx="41" cy="-50" rx="8" ry="9.5" transform="rotate(36 41 -50)" class="fingertip-pad" />
+              <g class="finger-rig" data-finger="R-ring">
+                <path class="hand-part finger-body" />
+                <path class="joint-crease" />
+                <ellipse class="fingertip-pad" />
               </g>
-            </g>
-          </svg>
-
-          <!-- Right Hand: Fingertip centers rest at J (132,50), K (180,40), L (228,48), ; (276,66), Thumb (78,154) -->
-          <svg id="right-hand-svg" class="hand-svg right-hand-svg" viewBox="0 0 320 290">
-            <!-- Wrist & Sculpted Palm -->
-            <path
-              d="M254,282
-                 L260,244
-                 C278,226 290,196 288,162
-                 C287,144 283,134 268,130
-                 C248,124 222,118 186,118
-                 C152,118 130,124 118,136
-                 C108,146 106,166 110,188
-                 C116,218 134,238 156,250
-                 L160,282 Z"
-              class="hand-part hand-palm"
-            />
-            <!-- Subtle Palm & Knuckle Contour Lines -->
-            <path d="M264,144 C226,132 168,132 128,146" class="hand-crease" />
-            <path d="M242,194 C214,184 176,188 152,204" class="hand-crease" />
-
-            <!-- Right Opposable Thumb -> rests toward Space (tip center 78, 154) -->
-            <g transform="translate(122, 206)">
-              <g class="finger-articulator" data-finger="R-thumb">
-                <path d="M14,10 C6,-14 -14,-44 -30,-60 C-37,-67 -46,-67 -52,-61 C-58,-55 -58,-46 -51,-38 C-36,-20 -20,6 -12,24 Z" class="hand-part finger-body" />
-                <ellipse cx="-41" cy="-50" rx="8" ry="9.5" transform="rotate(-36 -41 -50)" class="fingertip-pad" />
-              </g>
-            </g>
-
-            <!-- Right Index -> rests on J (tip center 132, 50) -->
-            <g transform="translate(136, 138)">
-              <g class="finger-articulator" data-finger="R-index">
-                <path d="M13,4 C12,-28 10,-68 8,-88 C7,-97 2,-102 -4,-102 C-10,-102 -15,-97 -16,-88 C-17,-68 -15,-28 -13,4 Z" class="hand-part finger-body" />
-                <ellipse cx="-4" cy="-88" rx="7" ry="8.5" class="fingertip-pad" />
-              </g>
-            </g>
-
-            <!-- Right Middle -> rests on K (tip center 180, 40) -->
-            <g transform="translate(180, 132)">
-              <g class="finger-articulator" data-finger="R-middle">
-                <path d="M13.5,4 C13.5,-30 13,-72 12,-93 C11,-102 6,-107 0,-107 C-6,-107 -11,-102 -12,-93 C-13,-72 -13.5,-30 -13.5,4 Z" class="hand-part finger-body" />
-                <ellipse cx="0" cy="-92" rx="7.5" ry="9" class="fingertip-pad" />
-              </g>
-            </g>
-
-            <!-- Right Ring -> rests on L (tip center 228, 48) -->
-            <g transform="translate(224, 136)">
-              <g class="finger-articulator" data-finger="R-ring">
-                <path d="M13,4 C13,-28 15,-68 14,-88 C13,-97 8,-102 2,-102 C-4,-102 -9,-97 -10,-88 C-11,-68 -12,-28 -12,4 Z" class="hand-part finger-body" />
-                <ellipse cx="2" cy="-88" rx="7" ry="8.5" class="fingertip-pad" />
-              </g>
-            </g>
-
-            <!-- Right Pinky -> rests on ; home position (tip center 276, 66) -->
-            <g transform="translate(268, 146)">
-              <g class="finger-articulator" data-finger="R-pinky">
-                <path d="M12,4 C13,-24 17,-58 17,-78 C17,-87 12,-92 6,-92 C0,-92 -5,-87 -6,-78 C-8,-58 -10,-24 -11,4 Z" class="hand-part finger-body" />
-                <ellipse cx="6" cy="-80" rx="6.5" ry="8" class="fingertip-pad" />
+              <g class="finger-rig" data-finger="R-pinky">
+                <path class="hand-part finger-body" />
+                <path class="joint-crease" />
+                <ellipse class="fingertip-pad" />
               </g>
             </g>
           </svg>
