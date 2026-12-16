@@ -34,7 +34,7 @@ const state = {
 };
 
 /* ==========================================================================
-   14-LEVEL CURRICULUM (LETTERS ONLY UNTIL SPECIAL KEYS ARE INTRODUCED)
+   16-LEVEL CURRICULUM
    ========================================================================== */
 const HOME_LETTERS = ['a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l'];
 const TOP_LETTERS = ['q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p'];
@@ -76,6 +76,14 @@ const PERIOD_SENTENCES = [
   'Frogs jump in ponds.',
   'Stars shine at night.'
 ];
+const COMMA_SENTENCES = [
+  'I like apples, pears, and plums.',
+  'Yes, we can go outside.',
+  'First, wash your hands.',
+  'Red, blue, and green are bright.',
+  'After lunch, we read books.',
+  'Mom, Dad, and I went hiking.'
+];
 const QUESTION_SENTENCES = [
   'Where is my hat?',
   'Can we play now?',
@@ -96,13 +104,25 @@ const EXCLAMATION_SENTENCES = [
   'That puppy is cute!',
   'You did it!'
 ];
-const COMMA_SENTENCES = [
-  'I like apples, pears, and plums.',
-  'Yes, we can go outside.',
-  'First, wash your hands.',
-  'Red, blue, and green are bright.',
-  'After lunch, we read books.',
-  'Mom, Dad, and I went hiking.'
+const APOSTROPHE_SENTENCES = [
+  "It's a sunny day today.",
+  "Don't forget your hat!",
+  "That is Maya's red bike.",
+  "We're going to the park.",
+  "Liam's dog loves to run.",
+  "I can't wait to read!",
+  "She's my best friend.",
+  "Where's the cat's toy?"
+];
+const QUOTATION_SENTENCES = [
+  'Mom said, "Time for lunch."',
+  '"Look at that star!" said Mia.',
+  '"Where is my hat?" asked Sam.',
+  'Dad said, "Great job today!"',
+  '"Let\'s play a game," said Leo.',
+  '"I love reading," said Emma.',
+  'Noah asked, "Can I help you?"',
+  '"We won the game!" she cheered.'
 ];
 
 const LEVELS = [
@@ -229,6 +249,19 @@ const LEVELS = [
     buildPrompts: () => pickRandom(PERIOD_SENTENCES, 6)
   },
   {
+    name: 'Using Commas',
+    banner: 'Press the comma key (,) for short pauses inside a sentence.',
+    visibleRows: ['home', 'top', 'bottom', 'number', 'space'],
+    maxMistakes: 8,
+    maxAvgSecPerStroke: 4.6,
+    popup: {
+      title: 'Pausing with Commas (,)',
+      text: 'A comma shows a quick pause between items in a list or parts of a sentence. Find the comma key right next to M on the bottom row!',
+      demoType: 'comma'
+    },
+    buildPrompts: () => pickRandom(COMMA_SENTENCES, 5)
+  },
+  {
     name: 'Question Marks',
     banner: 'Hold Shift + ? to type a question mark (?) at the end.',
     visibleRows: ['home', 'top', 'bottom', 'number', 'space'],
@@ -255,17 +288,30 @@ const LEVELS = [
     buildPrompts: () => pickRandom(EXCLAMATION_SENTENCES, 6)
   },
   {
-    name: 'Using Commas',
-    banner: 'Press the comma key (,) for short pauses inside a sentence.',
+    name: 'Apostrophes',
+    banner: 'Press the apostrophe key (\') next to Enter for contractions and possessives.',
     visibleRows: ['home', 'top', 'bottom', 'number', 'space'],
     maxMistakes: 8,
     maxAvgSecPerStroke: 4.6,
     popup: {
-      title: 'Pausing with Commas (,)',
-      text: 'A comma shows a quick pause between items in a list or parts of a sentence. Find the comma key right next to M on the bottom row!',
-      demoType: 'comma'
+      title: 'Using Apostrophes (\')',
+      text: 'An apostrophe goes in contractions like don\'t and it\'s, or to show ownership like Sam\'s dog. Find the apostrophe key on the home row just to the left of Enter!',
+      demoType: 'apostrophe'
     },
-    buildPrompts: () => pickRandom(COMMA_SENTENCES, 5)
+    buildPrompts: () => pickRandom(APOSTROPHE_SENTENCES, 6)
+  },
+  {
+    name: 'Quotation Marks',
+    banner: 'Hold Shift + \' to type quotation marks (") around spoken words.',
+    visibleRows: ['home', 'top', 'bottom', 'number', 'space'],
+    maxMistakes: 8,
+    maxAvgSecPerStroke: 4.8,
+    popup: {
+      title: 'Quotation Marks (")',
+      text: 'Quotation marks go before and after the exact words someone says. Hold down Shift and press the apostrophe key next to Enter to type quotation marks!',
+      demoType: 'quotation'
+    },
+    buildPrompts: () => pickRandom(QUOTATION_SENTENCES, 5)
   }
 ];
 
@@ -830,7 +876,7 @@ function handleKeyDown(e) {
     return;
   }
 
-  if (e.key === ' ' || e.key === 'Backspace' || e.key === '/') {
+  if (e.key === ' ' || e.key === 'Backspace' || e.key === '/' || e.key === "'") {
     e.preventDefault();
   }
 
@@ -1123,14 +1169,28 @@ function showLessonModal(popup) {
     period: () => {
       demoEl.innerHTML = `<span>The dog runs fast</span><span class="demo-keycap">.</span>`;
     },
+    comma: () => {
+      demoEl.innerHTML = `<span>apples</span><span class="demo-keycap">,</span><span>pears</span><span class="demo-keycap">,</span><span>and plums</span>`;
+    },
     question: () => {
       demoEl.innerHTML = `<span class="demo-keycap">Shift</span> + <span class="demo-keycap">?</span> = <strong style="color:#2563eb;font-size:1.7rem">?</strong>`;
     },
     exclamation: () => {
       demoEl.innerHTML = `<span class="demo-keycap">Shift</span> + <span class="demo-keycap">1</span> = <strong style="color:#2563eb;font-size:1.7rem">!</strong>`;
     },
-    comma: () => {
-      demoEl.innerHTML = `<span>apples</span><span class="demo-keycap">,</span><span>pears</span><span class="demo-keycap">,</span><span>and plums</span>`;
+    apostrophe: () => {
+      let toggle = false;
+      const render = () => {
+        toggle = !toggle;
+        demoEl.innerHTML = toggle
+          ? `<span>don</span><span class="demo-keycap">'</span><span>t</span>`
+          : `<span>Sam</span><span class="demo-keycap">'</span><span>s dog</span>`;
+      };
+      render();
+      state.demoIntervalId = setInterval(render, 1500);
+    },
+    quotation: () => {
+      demoEl.innerHTML = `<span class="demo-keycap">Shift</span> + <span class="demo-keycap">'</span> &rarr; <strong style="color:#2563eb;font-size:1.7rem">"</strong><span>Hi!</span><strong style="color:#2563eb;font-size:1.7rem">"</strong>`;
     }
   };
 
@@ -1146,7 +1206,7 @@ function updateKeyboardLabels() {
   toggleBtn.textContent = state.lowercaseKeys ? 'Keys: abc' : 'Keys: ABC';
 
   document.querySelectorAll('.key').forEach(keyEl => {
-    if (keyEl.dataset.special) return;
+    if (keyEl.dataset.special || keyEl.classList.contains('key-dual')) return;
     keyEl.textContent = state.lowercaseKeys ? keyEl.dataset.lower : keyEl.dataset.upper;
   });
 }
@@ -1167,6 +1227,12 @@ function getKeyMappingForChar(ch) {
   if (ch === ',') {
     return { code: 'Comma', needsShift: false, hand: 'right', finger: 'R-middle' };
   }
+  if (ch === "'") {
+    return { code: 'Quote', needsShift: false, hand: 'right', finger: 'R-pinky' };
+  }
+  if (ch === '"') {
+    return { code: 'Quote', needsShift: true, hand: 'right', finger: 'R-pinky' };
+  }
 
   const fingerMap = {
     Digit1: ['left', 'L-pinky'], KeyQ: ['left', 'L-pinky'], KeyA: ['left', 'L-pinky'], KeyZ: ['left', 'L-pinky'],
@@ -1183,7 +1249,7 @@ function getKeyMappingForChar(ch) {
     KeyN: ['right', 'R-index'], KeyM: ['right', 'R-index'],
     Digit8: ['right', 'R-middle'], KeyI: ['right', 'R-middle'], KeyK: ['right', 'R-middle'], Comma: ['right', 'R-middle'],
     Digit9: ['right', 'R-ring'], KeyO: ['right', 'R-ring'], KeyL: ['right', 'R-ring'], Period: ['right', 'R-ring'],
-    Digit0: ['right', 'R-pinky'], KeyP: ['right', 'R-pinky'], Slash: ['right', 'R-pinky']
+    Digit0: ['right', 'R-pinky'], KeyP: ['right', 'R-pinky'], Slash: ['right', 'R-pinky'], Quote: ['right', 'R-pinky']
   };
 
   let matchedCode = null;
