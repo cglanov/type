@@ -516,74 +516,60 @@ h2 {
   opacity: 0;
 }
 
-/* Whole-hand smooth glide & wrist pivot */
-.hand-svg {
-  position: absolute;
+.hands-svg {
+  width: 100%;
+  height: 100%;
   overflow: visible;
   pointer-events: none;
-  transform: translate(0px, 0px) rotate(0deg);
-  transition: transform 0.36s ease-out;
-  will-change: transform;
-}
-
-.left-hand-svg {
-  transform-origin: 35% 88%;
-}
-
-.right-hand-svg {
-  transform-origin: 65% 88%;
-}
-
-.hand-svg.hand-reaching {
-  transition: transform 0.88s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.hand-svg.no-transition {
-  transition: none !important;
 }
 
 .hand-part {
   fill: #38bdf8;
   stroke: #0284c7;
-  stroke-width: 2.75;
+  stroke-width: 2.4;
   stroke-linejoin: round;
   stroke-linecap: round;
-  transition: fill 0.35s ease, stroke 0.35s ease;
+  transition: fill 0.32s ease, stroke 0.32s ease;
 }
 
 .hand-crease {
   fill: none;
   stroke: #0369a1;
-  stroke-width: 2;
+  stroke-width: 1.9;
   stroke-linecap: round;
-  opacity: 0.45;
+  opacity: 0.42;
+}
+
+.joint-crease {
+  fill: none;
+  stroke: #0369a1;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  opacity: 0.46;
+  transition: stroke 0.32s ease, opacity 0.32s ease;
 }
 
 .fingertip-pad {
   fill: #e0f2fe;
   stroke: #0284c7;
-  stroke-width: 1.8;
-  transition: fill 0.35s ease, stroke 0.35s ease;
+  stroke-width: 1.6;
+  transition: fill 0.32s ease, stroke 0.32s ease;
 }
 
-/* Pure rotational knuckle pivot (never scales or stretches fingers) */
-.finger-articulator {
-  transform: rotate(0deg);
-  transition: transform 0.36s ease-out;
-}
-
-.finger-articulator.finger-reaching {
-  transition: transform 0.88s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.finger-articulator.finger-reaching .finger-body {
+/* Active reaching finger highlights in hint-orange while home anchors stay blue */
+.finger-rig.finger-active .finger-body {
   fill: var(--hint-orange);
   stroke: #c2410c;
 }
 
-.finger-articulator.finger-reaching .fingertip-pad {
+.finger-rig.finger-active .fingertip-pad {
   fill: #ffedd5;
   stroke: #c2410c;
+}
+
+.finger-rig.finger-active .joint-crease {
+  stroke: #9a3412;
+  opacity: 0.58;
 }
 
 /* Bottom-Left Toggle */
