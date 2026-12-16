@@ -116,16 +116,46 @@
         <!-- Row 1: Numbers & Backspace -->
         <div class="kb-row" data-row="number">
           <div class="key key-unused" data-code="Backquote" data-special="Unused"></div>
-          <div class="key" data-code="Digit1" data-lower="1" data-upper="!">1</div>
-          <div class="key" data-code="Digit2" data-lower="2" data-upper="2">2</div>
-          <div class="key" data-code="Digit3" data-lower="3" data-upper="3">3</div>
-          <div class="key" data-code="Digit4" data-lower="4" data-upper="4">4</div>
-          <div class="key" data-code="Digit5" data-lower="5" data-upper="5">5</div>
-          <div class="key" data-code="Digit6" data-lower="6" data-upper="6">6</div>
-          <div class="key" data-code="Digit7" data-lower="7" data-upper="7">7</div>
-          <div class="key" data-code="Digit8" data-lower="8" data-upper="8">8</div>
-          <div class="key" data-code="Digit9" data-lower="9" data-upper="9">9</div>
-          <div class="key" data-code="Digit0" data-lower="0" data-upper="0">0</div>
+          <div class="key key-dual" data-code="Digit1" data-lower="1" data-upper="!">
+            <span class="key-shifted">!</span>
+            <span class="key-normal">1</span>
+          </div>
+          <div class="key key-dual" data-code="Digit2" data-lower="2" data-upper="@">
+            <span class="key-shifted">@</span>
+            <span class="key-normal">2</span>
+          </div>
+          <div class="key key-dual" data-code="Digit3" data-lower="3" data-upper="#">
+            <span class="key-shifted">#</span>
+            <span class="key-normal">3</span>
+          </div>
+          <div class="key key-dual" data-code="Digit4" data-lower="4" data-upper="$">
+            <span class="key-shifted">$</span>
+            <span class="key-normal">4</span>
+          </div>
+          <div class="key key-dual" data-code="Digit5" data-lower="5" data-upper="%">
+            <span class="key-shifted">%</span>
+            <span class="key-normal">5</span>
+          </div>
+          <div class="key key-dual" data-code="Digit6" data-lower="6" data-upper="^">
+            <span class="key-shifted">^</span>
+            <span class="key-normal">6</span>
+          </div>
+          <div class="key key-dual" data-code="Digit7" data-lower="7" data-upper="&amp;">
+            <span class="key-shifted">&amp;</span>
+            <span class="key-normal">7</span>
+          </div>
+          <div class="key key-dual" data-code="Digit8" data-lower="8" data-upper="*">
+            <span class="key-shifted">*</span>
+            <span class="key-normal">8</span>
+          </div>
+          <div class="key key-dual" data-code="Digit9" data-lower="9" data-upper="(">
+            <span class="key-shifted">(</span>
+            <span class="key-normal">9</span>
+          </div>
+          <div class="key key-dual" data-code="Digit0" data-lower="0" data-upper=")">
+            <span class="key-shifted">)</span>
+            <span class="key-normal">0</span>
+          </div>
           <div class="key key-unused" data-code="Minus" data-special="Unused"></div>
           <div class="key key-unused" data-code="Equal" data-special="Unused"></div>
           <div class="key key-wide key-backspace" data-code="Backspace" data-special="Backspace">Backspace</div>
@@ -162,7 +192,10 @@
           <div class="key key-home" data-code="KeyK" data-lower="k" data-upper="K">k</div>
           <div class="key key-home" data-code="KeyL" data-lower="l" data-upper="L">l</div>
           <div class="key key-home key-unused" data-code="Semicolon" data-special="Unused"></div>
-          <div class="key key-unused" data-code="Quote" data-special="Unused"></div>
+          <div class="key key-dual" data-code="Quote" data-lower="'" data-upper="&quot;">
+            <span class="key-shifted">&quot;</span>
+            <span class="key-normal">'</span>
+          </div>
           <div class="key key-enter" data-code="Enter" data-special="Enter">Enter</div>
         </div>
 
@@ -176,9 +209,18 @@
           <div class="key" data-code="KeyB" data-lower="b" data-upper="B">b</div>
           <div class="key" data-code="KeyN" data-lower="n" data-upper="N">n</div>
           <div class="key" data-code="KeyM" data-lower="m" data-upper="M">m</div>
-          <div class="key" data-code="Comma" data-lower="," data-upper=",">,</div>
-          <div class="key" data-code="Period" data-lower="." data-upper=".">.</div>
-          <div class="key" data-code="Slash" data-lower="?" data-upper="?">?</div>
+          <div class="key key-dual" data-code="Comma" data-lower="," data-upper="&lt;">
+            <span class="key-shifted">&lt;</span>
+            <span class="key-normal">,</span>
+          </div>
+          <div class="key key-dual" data-code="Period" data-lower="." data-upper="&gt;">
+            <span class="key-shifted">&gt;</span>
+            <span class="key-normal">.</span>
+          </div>
+          <div class="key key-dual" data-code="Slash" data-lower="/" data-upper="?">
+            <span class="key-shifted">?</span>
+            <span class="key-normal">/</span>
+          </div>
           <div class="key key-shift" data-code="ShiftRight" data-special="Shift">Shift</div>
         </div>
 
@@ -290,7 +332,7 @@
     </button>
   </section>
 
-  <!-- MODAL 1: Instructional Popup (Levels 8–14) -->
+  <!-- MODAL 1: Instructional Popup (Levels 8–16) -->
   <div id="modal-lesson" class="modal-backdrop hidden" role="dialog" aria-modal="true">
     <div class="modal-card">
       <h2 id="lesson-title">New Key Unlocked!</h2>
