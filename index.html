@@ -81,7 +81,7 @@
       <div class="hud-stats">
         <div class="stat-box">
           <span class="stat-label">Progress</span>
-          <span id="hud-progress" class="stat-value">0 / 15</span>
+          <span id="hud-progress" class="stat-value">0 / 16</span>
         </div>
         <div class="stat-box">
           <span class="stat-label">Speed</span>
@@ -115,19 +115,19 @@
       <div id="keyboard" class="keyboard">
         <!-- Row 1: Numbers & Backspace -->
         <div class="kb-row" data-row="number">
-          <div class="key" data-code="Backquote" data-lower="`" data-upper="~">`</div>
+          <div class="key key-unused" data-code="Backquote" data-special="Unused"></div>
           <div class="key" data-code="Digit1" data-lower="1" data-upper="!">1</div>
-          <div class="key" data-code="Digit2" data-lower="2" data-upper="@">2</div>
-          <div class="key" data-code="Digit3" data-lower="3" data-upper="#">3</div>
-          <div class="key" data-code="Digit4" data-lower="4" data-upper="$">4</div>
-          <div class="key" data-code="Digit5" data-lower="5" data-upper="%">5</div>
-          <div class="key" data-code="Digit6" data-lower="6" data-upper="^">6</div>
-          <div class="key" data-code="Digit7" data-lower="7" data-upper="&amp;">7</div>
-          <div class="key" data-code="Digit8" data-lower="8" data-upper="*">8</div>
-          <div class="key" data-code="Digit9" data-lower="9" data-upper="(">9</div>
-          <div class="key" data-code="Digit0" data-lower="0" data-upper=")">0</div>
-          <div class="key" data-code="Minus" data-lower="-" data-upper="_">-</div>
-          <div class="key" data-code="Equal" data-lower="=" data-upper="+">=</div>
+          <div class="key" data-code="Digit2" data-lower="2" data-upper="2">2</div>
+          <div class="key" data-code="Digit3" data-lower="3" data-upper="3">3</div>
+          <div class="key" data-code="Digit4" data-lower="4" data-upper="4">4</div>
+          <div class="key" data-code="Digit5" data-lower="5" data-upper="5">5</div>
+          <div class="key" data-code="Digit6" data-lower="6" data-upper="6">6</div>
+          <div class="key" data-code="Digit7" data-lower="7" data-upper="7">7</div>
+          <div class="key" data-code="Digit8" data-lower="8" data-upper="8">8</div>
+          <div class="key" data-code="Digit9" data-lower="9" data-upper="9">9</div>
+          <div class="key" data-code="Digit0" data-lower="0" data-upper="0">0</div>
+          <div class="key key-unused" data-code="Minus" data-special="Unused"></div>
+          <div class="key key-unused" data-code="Equal" data-special="Unused"></div>
           <div class="key key-wide key-backspace" data-code="Backspace" data-special="Backspace">Backspace</div>
         </div>
 
@@ -144,9 +144,9 @@
           <div class="key" data-code="KeyI" data-lower="i" data-upper="I">i</div>
           <div class="key" data-code="KeyO" data-lower="o" data-upper="O">o</div>
           <div class="key" data-code="KeyP" data-lower="p" data-upper="P">p</div>
-          <div class="key" data-code="BracketLeft" data-lower="[" data-upper="{">[</div>
-          <div class="key" data-code="BracketRight" data-lower="]" data-upper="}">]</div>
-          <div class="key key-slash" data-code="Backslash" data-lower="\" data-upper="|">\</div>
+          <div class="key key-unused" data-code="BracketLeft" data-special="Unused"></div>
+          <div class="key key-unused" data-code="BracketRight" data-special="Unused"></div>
+          <div class="key key-slash key-unused" data-code="Backslash" data-special="Unused"></div>
         </div>
 
         <!-- Row 3: Home Row -->
@@ -161,8 +161,8 @@
           <div class="key key-home key-bump" data-code="KeyJ" data-lower="j" data-upper="J">j</div>
           <div class="key key-home" data-code="KeyK" data-lower="k" data-upper="K">k</div>
           <div class="key key-home" data-code="KeyL" data-lower="l" data-upper="L">l</div>
-          <div class="key key-home" data-code="Semicolon" data-lower=";" data-upper=":">;</div>
-          <div class="key" data-code="Quote" data-lower="'" data-upper="&quot;">'</div>
+          <div class="key key-home key-unused" data-code="Semicolon" data-special="Unused"></div>
+          <div class="key key-unused" data-code="Quote" data-special="Unused"></div>
           <div class="key key-enter" data-code="Enter" data-special="Enter">Enter</div>
         </div>
 
@@ -176,9 +176,9 @@
           <div class="key" data-code="KeyB" data-lower="b" data-upper="B">b</div>
           <div class="key" data-code="KeyN" data-lower="n" data-upper="N">n</div>
           <div class="key" data-code="KeyM" data-lower="m" data-upper="M">m</div>
-          <div class="key" data-code="Comma" data-lower="," data-upper="&lt;">,</div>
-          <div class="key" data-code="Period" data-lower="." data-upper="&gt;">.</div>
-          <div class="key" data-code="Slash" data-lower="/" data-upper="?">/</div>
+          <div class="key" data-code="Comma" data-lower="," data-upper=",">,</div>
+          <div class="key" data-code="Period" data-lower="." data-upper=".">.</div>
+          <div class="key" data-code="Slash" data-lower="?" data-upper="?">?</div>
           <div class="key key-shift" data-code="ShiftRight" data-special="Shift">Shift</div>
         </div>
 
@@ -189,36 +189,96 @@
 
         <!-- Floating Transparent Hands Aligned to Home Keys -->
         <div id="hands-overlay" class="hands-overlay" aria-hidden="true">
-          <!-- Left Hand (aligned to A, S, D, F + Space) -->
-          <svg class="hand-svg left-hand" viewBox="0 0 260 220">
+          <!-- Left Hand: Fingertips rest at A (34,58), S (82,42), D (130,34), F (178,46), Thumb (266,146) -->
+          <svg id="left-hand-svg" class="hand-svg" viewBox="0 0 300 265">
             <!-- Palm -->
-            <path d="M55,115 C45,145 55,195 105,205 C155,212 185,180 185,140 L175,95 L55,115 Z" class="hand-part" />
-            <!-- Left Pinky -> A -->
-            <rect x="44" y="42" width="24" height="78" rx="12" class="hand-part finger" data-finger="L-pinky" />
-            <!-- Left Ring -> S -->
-            <rect x="76" y="22" width="25" height="92" rx="12.5" class="hand-part finger" data-finger="L-ring" />
-            <!-- Left Middle -> D -->
-            <rect x="109" y="12" width="26" height="98" rx="13" class="hand-part finger" data-finger="L-middle" />
-            <!-- Left Index -> F -->
-            <rect x="143" y="24" width="26" height="88" rx="13" class="hand-part finger" data-finger="L-index" />
-            <!-- Left Thumb -> Space -->
-            <rect x="172" y="126" width="68" height="26" rx="13" transform="rotate(24 172 126)" class="hand-part finger" data-finger="L-thumb" />
+            <path d="M24,132 C16,178 34,234 94,244 C154,254 196,222 198,166 L192,126 L24,132 Z" class="hand-part" />
+
+            <!-- Left Pinky -> rests on A -->
+            <g transform="translate(36, 138)">
+              <g class="finger-articulator" data-finger="L-pinky">
+                <rect x="-12" y="-92" width="24" height="96" rx="12" class="hand-part finger-body" />
+                <circle cx="0" cy="-80" r="8.5" class="fingertip-pad" />
+              </g>
+            </g>
+
+            <!-- Left Ring -> rests on S -->
+            <g transform="translate(82, 128)">
+              <g class="finger-articulator" data-finger="L-ring">
+                <rect x="-12.5" y="-98" width="25" height="102" rx="12.5" class="hand-part finger-body" />
+                <circle cx="0" cy="-86" r="9" class="fingertip-pad" />
+              </g>
+            </g>
+
+            <!-- Left Middle -> rests on D -->
+            <g transform="translate(130, 124)">
+              <g class="finger-articulator" data-finger="L-middle">
+                <rect x="-13" y="-103" width="26" height="107" rx="13" class="hand-part finger-body" />
+                <circle cx="0" cy="-90" r="9.5" class="fingertip-pad" />
+              </g>
+            </g>
+
+            <!-- Left Index -> rests on F -->
+            <g transform="translate(178, 130)">
+              <g class="finger-articulator" data-finger="L-index">
+                <rect x="-13" y="-97" width="26" height="101" rx="13" class="hand-part finger-body" />
+                <circle cx="0" cy="-84" r="9.5" class="fingertip-pad" />
+              </g>
+            </g>
+
+            <!-- Left Thumb -> rests over Space -->
+            <g transform="translate(212, 185)">
+              <g class="finger-articulator" data-finger="L-thumb">
+                <rect x="-14" y="-80" width="28" height="84" rx="14" class="hand-part finger-body" />
+                <circle cx="0" cy="-66.7" r="10" class="fingertip-pad" />
+              </g>
+            </g>
           </svg>
 
-          <!-- Right Hand (aligned to J, K, L, ; + Space) -->
-          <svg class="hand-svg right-hand" viewBox="0 0 260 220">
+          <!-- Right Hand: Fingertips rest at J (122,46), K (170,34), L (218,42), ; (266,58), Thumb (34,146) -->
+          <svg id="right-hand-svg" class="hand-svg" viewBox="0 0 300 265">
             <!-- Palm -->
-            <path d="M205,115 C215,145 205,195 155,205 C105,212 75,180 75,140 L85,95 L205,115 Z" class="hand-part" />
-            <!-- Right Thumb -> Space -->
-            <rect x="20" y="152" width="68" height="26" rx="13" transform="rotate(-24 20 152)" class="hand-part finger" data-finger="R-thumb" />
-            <!-- Right Index -> J -->
-            <rect x="91" y="24" width="26" height="88" rx="13" class="hand-part finger" data-finger="R-index" />
-            <!-- Right Middle -> K -->
-            <rect x="125" y="12" width="26" height="98" rx="13" class="hand-part finger" data-finger="R-middle" />
-            <!-- Right Ring -> L -->
-            <rect x="159" y="22" width="25" height="92" rx="12.5" class="hand-part finger" data-finger="R-ring" />
-            <!-- Right Pinky -> ; -->
-            <rect x="192" y="42" width="24" height="78" rx="12" class="hand-part finger" data-finger="R-pinky" />
+            <path d="M276,132 C284,178 266,234 206,244 C146,254 104,222 102,166 L108,126 L276,132 Z" class="hand-part" />
+
+            <!-- Right Thumb -> rests over Space -->
+            <g transform="translate(88, 185)">
+              <g class="finger-articulator" data-finger="R-thumb">
+                <rect x="-14" y="-80" width="28" height="84" rx="14" class="hand-part finger-body" />
+                <circle cx="0" cy="-66.7" r="10" class="fingertip-pad" />
+              </g>
+            </g>
+
+            <!-- Right Index -> rests on J -->
+            <g transform="translate(122, 130)">
+              <g class="finger-articulator" data-finger="R-index">
+                <rect x="-13" y="-97" width="26" height="101" rx="13" class="hand-part finger-body" />
+                <circle cx="0" cy="-84" r="9.5" class="fingertip-pad" />
+              </g>
+            </g>
+
+            <!-- Right Middle -> rests on K -->
+            <g transform="translate(170, 124)">
+              <g class="finger-articulator" data-finger="R-middle">
+                <rect x="-13" y="-103" width="26" height="107" rx="13" class="hand-part finger-body" />
+                <circle cx="0" cy="-90" r="9.5" class="fingertip-pad" />
+              </g>
+            </g>
+
+            <!-- Right Ring -> rests on L -->
+            <g transform="translate(218, 128)">
+              <g class="finger-articulator" data-finger="R-ring">
+                <rect x="-12.5" y="-98" width="25" height="102" rx="12.5" class="hand-part finger-body" />
+                <circle cx="0" cy="-86" r="9" class="fingertip-pad" />
+              </g>
+            </g>
+
+            <!-- Right Pinky -> rests on ; home position -->
+            <g transform="translate(264, 138)">
+              <g class="finger-articulator" data-finger="R-pinky">
+                <rect x="-12" y="-92" width="24" height="96" rx="12" class="hand-part finger-body" />
+                <circle cx="0" cy="-80" r="8.5" class="fingertip-pad" />
+              </g>
+            </g>
           </svg>
         </div>
       </div>
