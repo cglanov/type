@@ -428,6 +428,29 @@ h2 {
   transition: transform 0.06s ease, box-shadow 0.06s ease, background-color 0.15s ease, color 0.15s ease;
 }
 
+/* Dual-character keys: shifted character stacked above normal character */
+.key.key-dual {
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 2px;
+  line-height: 1;
+}
+
+.key-shifted {
+  font-size: 0.92rem;
+  opacity: 0.78;
+}
+
+.key-normal {
+  font-size: 1.15rem;
+}
+
+.key.hint-orange .key-shifted {
+  opacity: 1;
+}
+
 .key.key-unused {
   background: #e2e8f0;
   box-shadow: 0 4px 0 #94a3b8;
@@ -657,5 +680,8 @@ h2 {
 @media (max-width: 820px) {
   .choice-row { grid-template-columns: 1fr; }
   .key { height: 46px; font-size: 1.05rem; }
+  .key.key-dual { gap: 2px; padding: 2px 1px; }
+  .key-shifted { font-size: 0.76rem; }
+  .key-normal { font-size: 0.92rem; }
   .prompt-display { font-size: 1.85rem; }
 }
