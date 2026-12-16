@@ -14,8 +14,8 @@
   --hint-orange: #ff6d00;
   --danger: #ef4444;
   --key-bg: #ffffff;
-  --key-border: #cbd5e1;
   --radius: 18px;
+  --hint-fade-duration: 3200ms;
 }
 
 * {
@@ -48,7 +48,7 @@ body {
 
 #screen-game.active {
   justify-content: space-between;
-  padding: 16px 24px 74px;
+  padding: 16px 24px 86px;
 }
 
 /* Cards */
@@ -425,8 +425,13 @@ h2 {
   font-size: 1.35rem;
   font-weight: 700;
   color: var(--text);
-  /* Default fast return when cleared */
   transition: transform 0.06s ease, box-shadow 0.06s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.key.key-unused {
+  background: #e2e8f0;
+  box-shadow: 0 4px 0 #94a3b8;
+  opacity: 0.45;
 }
 
 .key.key-home {
@@ -451,12 +456,15 @@ h2 {
 .key-shift { flex: 2.35; font-size: 0.98rem; }
 .key-space { flex: 6.5; max-width: 440px; font-size: 1rem; color: var(--muted); }
 
-/* 3-second delayed gradual bright orange highlight */
+/* Progressively slower gradual bright orange highlight */
 .key.hint-orange {
-  transition: background-color 2.6s ease-in, box-shadow 2.6s ease-in, color 2.6s ease-in;
+  transition:
+    background-color var(--hint-fade-duration) ease-in,
+    box-shadow var(--hint-fade-duration) ease-in,
+    color var(--hint-fade-duration) ease-in;
   background-color: var(--hint-orange) !important;
   color: #ffffff !important;
-  box-shadow: 0 5px 0 #c2410c, 0 0 22px rgba(255, 109, 0, 0.75) !important;
+  box-shadow: 0 5px 0 #c2410c, 0 0 24px rgba(255, 109, 0, 0.78) !important;
 }
 
 .key.key-pressed {
@@ -475,9 +483,10 @@ h2 {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.34;
+  opacity: 0.42;
   transition: opacity 0.3s ease;
   z-index: 5;
+  overflow: visible;
 }
 
 .hands-overlay.hidden-hands {
@@ -486,29 +495,42 @@ h2 {
 
 .hand-svg {
   position: absolute;
-  width: 255px;
-  height: 215px;
-  bottom: -14px;
-}
-
-/* Positioned directly over A-S-D-F + Space and J-K-L-; + Space */
-.left-hand {
-  left: 11.5%;
-}
-
-.right-hand {
-  right: 13.5%;
+  overflow: visible;
+  pointer-events: none;
 }
 
 .hand-part {
   fill: #38bdf8;
   stroke: #0284c7;
   stroke-width: 3;
-  transition: fill 0.25s ease;
+  transition: fill 0.35s ease, stroke 0.35s ease;
 }
 
-.hand-part.finger-hint {
+.fingertip-pad {
+  fill: #e0f2fe;
+  stroke: #0284c7;
+  stroke-width: 2;
+  transition: fill 0.35s ease, stroke 0.35s ease;
+}
+
+/* Smooth return to home-key resting position */
+.finger-articulator {
+  transform: rotate(0deg) scaleY(1);
+  transition: transform 0.32s ease-out;
+}
+
+/* Gradual reach toward target key AFTER orange highlight finishes */
+.finger-articulator.finger-reaching {
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.finger-articulator.finger-reaching .finger-body {
   fill: var(--hint-orange);
+  stroke: #c2410c;
+}
+
+.finger-articulator.finger-reaching .fingertip-pad {
+  fill: #ffedd5;
   stroke: #c2410c;
 }
 
@@ -635,6 +657,5 @@ h2 {
 @media (max-width: 820px) {
   .choice-row { grid-template-columns: 1fr; }
   .key { height: 46px; font-size: 1.05rem; }
-  .hand-svg { width: 190px; height: 160px; }
   .prompt-display { font-size: 1.85rem; }
 }
