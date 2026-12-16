@@ -646,6 +646,10 @@ function getUniqueTeachers() {
   return Array.from(set).sort((a, b) => a.localeCompare(b));
 }
 
+function formatTeacherButtonLabel(teacher) {
+  return String(teacher || '').split(' - ')[0].trim();
+}
+
 function renderTeacherScreen() {
   const grid = document.getElementById('teacher-grid');
   grid.innerHTML = '';
@@ -653,7 +657,7 @@ function renderTeacherScreen() {
   getUniqueTeachers().forEach(teacher => {
     const btn = document.createElement('button');
     btn.className = 'chunky-btn grid-choice-btn';
-    btn.innerHTML = `<span>${escapeHtml(teacher)}</span>`;
+    btn.innerHTML = `<span>${escapeHtml(formatTeacherButtonLabel(teacher))}</span>`;
     btn.addEventListener('click', () => {
       state.selectedTeacher = teacher;
       localStorage.setItem(LS_TEACHER_KEY, teacher);
