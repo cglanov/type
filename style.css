@@ -178,6 +178,15 @@ h2 {
   gap: 20px;
 }
 
+.minigames-launch-row {
+  margin-top: 20px;
+  display: flex;
+}
+
+.minigames-launch-row .chunky-btn {
+  width: 100%;
+}
+
 .btn-xl {
   flex-direction: column;
   padding: 28px 20px;
