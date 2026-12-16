@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="miniGames/miniGames.css" />
 </head>
 <body>
   <!-- SCREEN 1: Welcome / Mode Select -->
@@ -28,6 +29,14 @@
           <span class="btn-icon">🚀</span>
           <span>Play as Guest</span>
           <small>Pick any level right away</small>
+        </button>
+      </div>
+
+      <div class="minigames-launch-row">
+        <button id="btn-choose-minigames" class="chunky-btn btn-minigames btn-xl">
+          <span class="btn-icon">🎮</span>
+          <span>Mini Games</span>
+          <small>Fun &amp; relaxed typing arcade games</small>
         </button>
       </div>
     </div>
@@ -69,7 +78,38 @@
     </div>
   </section>
 
-  <!-- SCREEN 5: Active Typing Game -->
+  <!-- SCREEN 5: Mini Games Hub -->
+  <section id="screen-minigames" class="screen">
+    <div class="card picker-card minigames-hub-card">
+      <div class="picker-header">
+        <button id="btn-minigames-back" class="chunky-btn btn-neutral btn-sm">&larr; Back</button>
+        <h2>Mini Games</h2>
+        <div class="spacer"></div>
+      </div>
+      <p class="minigames-hub-subtitle">Pick a fun typing game to play at your own pace!</p>
+      <div id="minigames-grid" class="minigames-grid"></div>
+    </div>
+  </section>
+
+  <!-- SCREEN 6: Active Mini Game Stage -->
+  <section id="screen-minigame-play" class="screen">
+    <header class="game-hud minigame-hud">
+      <div class="hud-left">
+        <button id="btn-minigame-exit" class="chunky-btn btn-neutral btn-sm">&larr; Mini Games</button>
+        <span id="minigame-title-badge" class="hud-pill minigame-pill">Mini Game</span>
+      </div>
+
+      <div id="minigame-hud-stats" class="hud-stats"></div>
+
+      <div class="hud-right">
+        <button id="btn-minigame-restart" class="chunky-btn btn-accent btn-sm">Restart</button>
+      </div>
+    </header>
+
+    <div id="minigame-stage" class="minigame-stage"></div>
+  </section>
+
+  <!-- SCREEN 7: Active Typing Game -->
   <section id="screen-game" class="screen">
     <header class="game-hud">
       <div class="hud-left">
@@ -368,6 +408,7 @@
     </div>
   </div>
 
+  <script src="miniGames/miniGames.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
