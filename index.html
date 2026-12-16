@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Classroom Typing Adventure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- SCREEN 1: Welcome / Mode Select -->
+  <main id="screen-welcome" class="screen active">
+    <div class="card hero-card">
+      <div class="badge-pill">Keyboard Skills Trainer</div>
+      <h1>Classroom Typing</h1>
+      <p class="subtitle">Choose how you would like to practice today.</p>
+
+      <div class="choice-row">
+        <button id="btn-choose-account" class="chunky-btn btn-primary btn-xl" disabled>
+          <span class="btn-icon">🎓</span>
+          <span>Sign In</span>
+          <small id="roster-status">Loading class roster...</small>
+        </button>
+
+        <button id="btn-choose-guest" class="chunky-btn btn-secondary btn-xl">
+          <span class="btn-icon">🚀</span>
+          <span>Play as Guest</span>
+          <small>Pick any level right away</small>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- SCREEN 2: Teacher / Class Picker -->
+  <section id="screen-teachers" class="screen">
+    <div class="card picker-card">
+      <div class="picker-header">
+        <button id="btn-teachers-back" class="chunky-btn btn-neutral btn-sm">&larr; Back</button>
+        <h2>Choose Your Teacher</h2>
+        <div class="spacer"></div>
+      </div>
+      <div id="teacher-grid" class="button-grid"></div>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: Student Picker -->
+  <section id="screen-students" class="screen">
+    <div class="card picker-card">
+      <div class="picker-header">
+        <button id="btn-change-teacher" class="chunky-btn btn-neutral btn-sm">Change Teacher</button>
+        <h2 id="selected-teacher-title">Class Roster</h2>
+        <button id="btn-students-home" class="chunky-btn btn-neutral btn-sm">Home</button>
+      </div>
+      <div id="student-grid" class="button-grid"></div>
+    </div>
+  </section>
+
+  <!-- SCREEN 4: Guest Level Picker -->
+  <section id="screen-guest-levels" class="screen">
+    <div class="card picker-card">
+      <div class="picker-header">
+        <button id="btn-guest-back" class="chunky-btn btn-neutral btn-sm">&larr; Back</button>
+        <h2>Choose a Level</h2>
+        <div class="spacer"></div>
+      </div>
+      <div id="guest-level-grid" class="button-grid"></div>
+    </div>
+  </section>
+
+  <!-- SCREEN 5: Active Typing Game -->
+  <section id="screen-game" class="screen">
+    <header class="game-hud">
+      <div class="hud-left">
+        <button id="btn-game-menu" class="chunky-btn btn-neutral btn-sm">Menu</button>
+        <span id="hud-user-badge" class="hud-pill user-pill">Guest</span>
+        <span id="hud-level-badge" class="hud-pill level-pill">Level 1</span>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-box">
+          <span class="stat-label">Progress</span>
+          <span id="hud-progress" class="stat-value">0 / 15</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Speed</span>
+          <span id="hud-wpm" class="stat-value">0 WPM</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Mistakes</span>
+          <span id="hud-mistakes" class="stat-value">0 / 3</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Pace</span>
+          <span id="hud-pace" class="stat-value">0.0s</span>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <button id="btn-toggle-case" class="chunky-btn btn-accent btn-sm" title="Toggle uppercase/lowercase key labels">
+          Keys: abc
+        </button>
+      </div>
+    </header>
+
+    <!-- Target Prompt Area -->
+    <div class="prompt-stage">
+      <div id="level-instruction-banner" class="instruction-banner">Type the letter shown below</div>
+      <div id="prompt-display" class="prompt-display" aria-live="polite"></div>
+    </div>
+
+    <!-- Visual Keyboard + Floating Transparent Hands -->
+    <div class="keyboard-wrapper">
+      <div id="keyboard" class="keyboard">
+        <!-- Row 1: Numbers & Backspace -->
+        <div class="kb-row" data-row="number">
+          <div class="key" data-code="Backquote" data-lower="`" data-upper="~">`</div>
+          <div class="key" data-code="Digit1" data-lower="1" data-upper="!">1</div>
+          <div class="key" data-code="Digit2" data-lower="2" data-upper="@">2</div>
+          <div class="key" data-code="Digit3" data-lower="3" data-upper="#">3</div>
+          <div class="key" data-code="Digit4" data-lower="4" data-upper="$">4</div>
+          <div class="key" data-code="Digit5" data-lower="5" data-upper="%">5</div>
+          <div class="key" data-code="Digit6" data-lower="6" data-upper="^">6</div>
+          <div class="key" data-code="Digit7" data-lower="7" data-upper="&amp;">7</div>
+          <div class="key" data-code="Digit8" data-lower="8" data-upper="*">8</div>
+          <div class="key" data-code="Digit9" data-lower="9" data-upper="(">9</div>
+          <div class="key" data-code="Digit0" data-lower="0" data-upper=")">0</div>
+          <div class="key" data-code="Minus" data-lower="-" data-upper="_">-</div>
+          <div class="key" data-code="Equal" data-lower="=" data-upper="+">=</div>
+          <div class="key key-wide key-backspace" data-code="Backspace" data-special="Backspace">Backspace</div>
+        </div>
+
+        <!-- Row 2: Top Letter Row -->
+        <div class="kb-row" data-row="top">
+          <div class="key key-tab" data-code="Tab" data-special="Tab">Tab</div>
+          <div class="key" data-code="KeyQ" data-lower="q" data-upper="Q">q</div>
+          <div class="key" data-code="KeyW" data-lower="w" data-upper="W">w</div>
+          <div class="key" data-code="KeyE" data-lower="e" data-upper="E">e</div>
+          <div class="key" data-code="KeyR" data-lower="r" data-upper="R">r</div>
+          <div class="key" data-code="KeyT" data-lower="t" data-upper="T">t</div>
+          <div class="key" data-code="KeyY" data-lower="y" data-upper="Y">y</div>
+          <div class="key" data-code="KeyU" data-lower="u" data-upper="U">u</div>
+          <div class="key" data-code="KeyI" data-lower="i" data-upper="I">i</div>
+          <div class="key" data-code="KeyO" data-lower="o" data-upper="O">o</div>
+          <div class="key" data-code="KeyP" data-lower="p" data-upper="P">p</div>
+          <div class="key" data-code="BracketLeft" data-lower="[" data-upper="{">[</div>
+          <div class="key" data-code="BracketRight" data-lower="]" data-upper="}">]</div>
+          <div class="key key-slash" data-code="Backslash" data-lower="\" data-upper="|">\</div>
+        </div>
+
+        <!-- Row 3: Home Row -->
+        <div class="kb-row" data-row="home">
+          <div class="key key-caps" data-code="CapsLock" data-special="CapsLock">Caps</div>
+          <div class="key key-home" data-code="KeyA" data-lower="a" data-upper="A">a</div>
+          <div class="key key-home" data-code="KeyS" data-lower="s" data-upper="S">s</div>
+          <div class="key key-home" data-code="KeyD" data-lower="d" data-upper="D">d</div>
+          <div class="key key-home key-bump" data-code="KeyF" data-lower="f" data-upper="F">f</div>
+          <div class="key" data-code="KeyG" data-lower="g" data-upper="G">g</div>
+          <div class="key" data-code="KeyH" data-lower="h" data-upper="H">h</div>
+          <div class="key key-home key-bump" data-code="KeyJ" data-lower="j" data-upper="J">j</div>
+          <div class="key key-home" data-code="KeyK" data-lower="k" data-upper="K">k</div>
+          <div class="key key-home" data-code="KeyL" data-lower="l" data-upper="L">l</div>
+          <div class="key key-home" data-code="Semicolon" data-lower=";" data-upper=":">;</div>
+          <div class="key" data-code="Quote" data-lower="'" data-upper="&quot;">'</div>
+          <div class="key key-enter" data-code="Enter" data-special="Enter">Enter</div>
+        </div>
+
+        <!-- Row 4: Bottom Letter Row -->
+        <div class="kb-row" data-row="bottom">
+          <div class="key key-shift" data-code="ShiftLeft" data-special="Shift">Shift</div>
+          <div class="key" data-code="KeyZ" data-lower="z" data-upper="Z">z</div>
+          <div class="key" data-code="KeyX" data-lower="x" data-upper="X">x</div>
+          <div class="key" data-code="KeyC" data-lower="c" data-upper="C">c</div>
+          <div class="key" data-code="KeyV" data-lower="v" data-upper="V">v</div>
+          <div class="key" data-code="KeyB" data-lower="b" data-upper="B">b</div>
+          <div class="key" data-code="KeyN" data-lower="n" data-upper="N">n</div>
+          <div class="key" data-code="KeyM" data-lower="m" data-upper="M">m</div>
+          <div class="key" data-code="Comma" data-lower="," data-upper="&lt;">,</div>
+          <div class="key" data-code="Period" data-lower="." data-upper="&gt;">.</div>
+          <div class="key" data-code="Slash" data-lower="/" data-upper="?">/</div>
+          <div class="key key-shift" data-code="ShiftRight" data-special="Shift">Shift</div>
+        </div>
+
+        <!-- Row 5: Spacebar -->
+        <div class="kb-row" data-row="space">
+          <div class="key key-space" data-code="Space" data-lower=" " data-upper=" " data-special="Space">space</div>
+        </div>
+
+        <!-- Floating Transparent Hands Aligned to Home Keys -->
+        <div id="hands-overlay" class="hands-overlay" aria-hidden="true">
+          <!-- Left Hand (aligned to A, S, D, F + Space) -->
+          <svg class="hand-svg left-hand" viewBox="0 0 260 220">
+            <!-- Palm -->
+            <path d="M55,115 C45,145 55,195 105,205 C155,212 185,180 185,140 L175,95 L55,115 Z" class="hand-part" />
+            <!-- Left Pinky -> A -->
+            <rect x="44" y="42" width="24" height="78" rx="12" class="hand-part finger" data-finger="L-pinky" />
+            <!-- Left Ring -> S -->
+            <rect x="76" y="22" width="25" height="92" rx="12.5" class="hand-part finger" data-finger="L-ring" />
+            <!-- Left Middle -> D -->
+            <rect x="109" y="12" width="26" height="98" rx="13" class="hand-part finger" data-finger="L-middle" />
+            <!-- Left Index -> F -->
+            <rect x="143" y="24" width="26" height="88" rx="13" class="hand-part finger" data-finger="L-index" />
+            <!-- Left Thumb -> Space -->
+            <rect x="172" y="126" width="68" height="26" rx="13" transform="rotate(24 172 126)" class="hand-part finger" data-finger="L-thumb" />
+          </svg>
+
+          <!-- Right Hand (aligned to J, K, L, ; + Space) -->
+          <svg class="hand-svg right-hand" viewBox="0 0 260 220">
+            <!-- Palm -->
+            <path d="M205,115 C215,145 205,195 155,205 C105,212 75,180 75,140 L85,95 L205,115 Z" class="hand-part" />
+            <!-- Right Thumb -> Space -->
+            <rect x="20" y="152" width="68" height="26" rx="13" transform="rotate(-24 20 152)" class="hand-part finger" data-finger="R-thumb" />
+            <!-- Right Index -> J -->
+            <rect x="91" y="24" width="26" height="88" rx="13" class="hand-part finger" data-finger="R-index" />
+            <!-- Right Middle -> K -->
+            <rect x="125" y="12" width="26" height="98" rx="13" class="hand-part finger" data-finger="R-middle" />
+            <!-- Right Ring -> L -->
+            <rect x="159" y="22" width="25" height="92" rx="12.5" class="hand-part finger" data-finger="R-ring" />
+            <!-- Right Pinky -> ; -->
+            <rect x="192" y="42" width="24" height="78" rx="12" class="hand-part finger" data-finger="R-pinky" />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom-Left Hand Visibility Toggle -->
+    <button id="btn-toggle-hands" class="chunky-btn btn-neutral bottom-left-toggle">
+      HIDE HANDS
+    </button>
+  </section>
+
+  <!-- MODAL 1: Instructional Popup (Levels 8–14) -->
+  <div id="modal-lesson" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h2 id="lesson-title">New Key Unlocked!</h2>
+      <p id="lesson-body" class="lesson-text"></p>
+      <div id="lesson-demo" class="lesson-demo"></div>
+      <div class="modal-actions">
+        <button id="btn-read-aloud" class="chunky-btn btn-accent">
+          🔊 Read Aloud
+        </button>
+        <button id="btn-start-lesson" class="chunky-btn btn-primary">
+          Start Level!
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Level Results Popup -->
+  <div id="modal-complete" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div id="result-emoji" class="result-emoji">🎉</div>
+      <h2 id="result-title">Level Complete!</h2>
+      <p id="result-subtitle" class="lesson-text"></p>
+
+      <div class="result-stats">
+        <div class="result-stat">
+          <span>Speed</span>
+          <strong id="res-wpm">0 WPM</strong>
+        </div>
+        <div class="result-stat">
+          <span>Mistakes</span>
+          <strong id="res-mistakes">0 / 3</strong>
+        </div>
+        <div class="result-stat">
+          <span>Avg Time / Key</span>
+          <strong id="res-pace">0.0s</strong>
+        </div>
+      </div>
+
+      <p id="sync-status" class="sync-status"></p>
+
+      <div class="modal-actions">
+        <button id="btn-result-menu" class="chunky-btn btn-neutral">Menu</button>
+        <button id="btn-result-retry" class="chunky-btn btn-secondary">Try Again</button>
+        <button id="btn-result-next" class="chunky-btn btn-primary">Next Level &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
