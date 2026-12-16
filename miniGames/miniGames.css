@@ -10,6 +10,10 @@
   padding: 22px 20px;
 }
 
+.minigames-launch-row.hidden {
+  display: none;
+}
+
 .btn-minigames:active:not(:disabled) {
   box-shadow: 0 2px 0 #c2410c;
 }
