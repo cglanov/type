@@ -1,4 +1,4 @@
-const APPS_SCRIPT_URL = 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL';
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwrM6WVBBfHqpRBtfmUPgZS67stJyUkMSbQkP6zWF5RjytAzVNkZA1NvvZHQWudmbT1/exec';
 const LS_TEACHER_KEY = 'typing_app_selected_teacher';
 const LS_ROSTER_CACHE = 'typing_app_roster_cache';
 
