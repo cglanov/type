@@ -316,21 +316,39 @@ const LEVELS = [
 ];
 
 /* ==========================================================================
-   FINGER GEOMETRY FOR EXACT HOME-KEY RESTING & REACHING
+   NATURALISTIC WHOLE-HAND GEOMETRY & KINEMATICS (NO FINGER STRETCHING)
    ========================================================================== */
-const FINGER_SPECS = {
-  'L-pinky':  { hand: 'left',  kx: 36,  ky: 138, restLen: 80 },
-  'L-ring':   { hand: 'left',  kx: 82,  ky: 128, restLen: 86 },
-  'L-middle': { hand: 'left',  kx: 130, ky: 124, restLen: 90 },
-  'L-index':  { hand: 'left',  kx: 178, ky: 130, restLen: 84 },
-  'L-thumb':  { hand: 'left',  kx: 212, ky: 185, restLen: 66.7 },
-
-  'R-thumb':  { hand: 'right', kx: 88,  ky: 185, restLen: 66.7 },
-  'R-index':  { hand: 'right', kx: 122, ky: 130, restLen: 84 },
-  'R-middle': { hand: 'right', kx: 170, ky: 124, restLen: 90 },
-  'R-ring':   { hand: 'right', kx: 218, ky: 128, restLen: 86 },
-  'R-pinky':  { hand: 'right', kx: 264, ky: 138, restLen: 80 }
+const HAND_WRISTS = {
+  left:  { wx: 112, wy: 255.2 }, // Matches transform-origin: 35% 88% on 320x290 viewBox
+  right: { wx: 208, wy: 255.2 }  // Matches transform-origin: 65% 88% on 320x290 viewBox
 };
+
+// Knuckle pivots (kx, ky) and resting fingertip centers (tx, ty) in 320x290 SVG space
+const FINGER_SPECS = {
+  'L-pinky':  { hand: 'left',  kx: 52,  ky: 146, tx: 44,  ty: 66 },
+  'L-ring':   { hand: 'left',  kx: 96,  ky: 136, tx: 92,  ty: 48 },
+  'L-middle': { hand: 'left',  kx: 140, ky: 132, tx: 140, ty: 40 },
+  'L-index':  { hand: 'left',  kx: 184, ky: 138, tx: 188, ty: 50 },
+  'L-thumb':  { hand: 'left',  kx: 198, ky: 206, tx: 242, ty: 154 },
+
+  'R-thumb':  { hand: 'right', kx: 122, ky: 206, tx: 78,  ty: 154 },
+  'R-index':  { hand: 'right', kx: 136, ky: 138, tx: 132, ty: 50 },
+  'R-middle': { hand: 'right', kx: 180, ky: 132, tx: 180, ty: 40 },
+  'R-ring':   { hand: 'right', kx: 224, ky: 136, tx: 228, ty: 48 },
+  'R-pinky':  { hand: 'right', kx: 268, ky: 146, tx: 276, ty: 66 }
+};
+
+function rotatePoint2D(px, py, ox, oy, angleDeg) {
+  const rad = (angleDeg * Math.PI) / 180;
+  const cos = Math.cos(rad);
+  const sin = Math.sin(rad);
+  const dx = px - ox;
+  const dy = py - oy;
+  return {
+    x: ox + dx * cos - dy * sin,
+    y: oy + dx * sin + dy * cos
+  };
+}
 
 function getKeyCenterRelToKeyboard(code) {
   const kb = document.getElementById('keyboard');
@@ -354,16 +372,19 @@ function positionHandsOnHomeKeys() {
   const rightSvg = document.getElementById('right-hand-svg');
   if (!leftSvg || !rightSvg) return;
 
+  leftSvg.classList.add('no-transition');
+  rightSvg.classList.add('no-transition');
+
   const posA = getKeyCenterRelToKeyboard('KeyA');
   const posF = getKeyCenterRelToKeyboard('KeyF');
   if (posA && posF && posF.x > posA.x) {
-    // In Left Hand SVG: A tip is (34, 58), F tip is (178, 46) -> span = 144 SVG units
+    // In Left Hand SVG: A tip is (44, 66), F tip is (188, 50) -> horizontal span = 144 SVG units
     const scaleL = (posF.x - posA.x) / 144;
-    const leftX = posA.x - 34 * scaleL;
-    const leftY = posA.y - 58 * scaleL;
+    const leftX = posA.x - 44 * scaleL;
+    const leftY = posA.y - 66 * scaleL;
 
-    leftSvg.style.width = `${300 * scaleL}px`;
-    leftSvg.style.height = `${265 * scaleL}px`;
+    leftSvg.style.width = `${320 * scaleL}px`;
+    leftSvg.style.height = `${290 * scaleL}px`;
     leftSvg.style.left = `${leftX}px`;
     leftSvg.style.top = `${leftY}px`;
     state.handLayouts.left = { left: leftX, top: leftY, scale: scaleL };
@@ -372,60 +393,93 @@ function positionHandsOnHomeKeys() {
   const posJ = getKeyCenterRelToKeyboard('KeyJ');
   const posSemi = getKeyCenterRelToKeyboard('Semicolon');
   if (posJ && posSemi && posSemi.x > posJ.x) {
-    // In Right Hand SVG: J tip is (122, 46), ; tip is (266, 58) -> span = 144 SVG units
+    // In Right Hand SVG: J tip is (132, 50), ; tip is (276, 66) -> horizontal span = 144 SVG units
     const scaleR = (posSemi.x - posJ.x) / 144;
-    const rightX = posJ.x - 122 * scaleR;
-    const rightY = posJ.y - 46 * scaleR;
+    const rightX = posJ.x - 132 * scaleR;
+    const rightY = posJ.y - 50 * scaleR;
 
-    rightSvg.style.width = `${300 * scaleR}px`;
-    rightSvg.style.height = `${265 * scaleR}px`;
+    rightSvg.style.width = `${320 * scaleR}px`;
+    rightSvg.style.height = `${290 * scaleR}px`;
     rightSvg.style.left = `${rightX}px`;
     rightSvg.style.top = `${rightY}px`;
     state.handLayouts.right = { left: rightX, top: rightY, scale: scaleR };
   }
+
+  // Force style flush before removing no-transition
+  void leftSvg.offsetWidth;
+  leftSvg.classList.remove('no-transition');
+  rightSvg.classList.remove('no-transition');
 }
 
 /**
- * Smoothly pivots and extends the specified finger from its knuckle
- * so its fingertip pad reaches onto the center of targetKeyCode.
+ * Moves and pivots the entire hand at the wrist (with a subtle, fixed-length
+ * knuckle rotation on the active finger) so the fingertip lands dead-center on
+ * the target key without ever distorting or stretching finger proportions.
  */
-function reachFingerToKey(fingerId, targetKeyCode) {
+function reachHandToKey(fingerId, targetKeyCode) {
   const spec = FINGER_SPECS[fingerId];
   const fingerEl = document.querySelector(`.finger-articulator[data-finger="${fingerId}"]`);
   if (!spec || !fingerEl) return;
 
+  const handSvg = document.getElementById(spec.hand === 'left' ? 'left-hand-svg' : 'right-hand-svg');
   const layout = state.handLayouts[spec.hand];
+  const wrist = HAND_WRISTS[spec.hand];
   const targetPos = getKeyCenterRelToKeyboard(targetKeyCode);
-  if (!layout || !targetPos) return;
+  if (!handSvg || !layout || !wrist || !targetPos) return;
 
-  const tx = (targetPos.x - layout.left) / layout.scale;
-  const ty = (targetPos.y - layout.top) / layout.scale;
+  // Home position of this fingertip in keyboard coordinates
+  const homeTipX = layout.left + spec.tx * layout.scale;
+  const homeTipY = layout.top + spec.ty * layout.scale;
 
-  const dx = tx - spec.kx;
-  const dy = ty - spec.ky;
-  const targetLen = Math.hypot(dx, dy);
-  const angleDeg = Math.atan2(dx, -dy) * (180 / Math.PI);
-  const scaleY = Math.max(0.65, targetLen / spec.restLen);
+  // Raw delta from this finger's home key to the target key (in SVG units)
+  const rawDxSvg = (targetPos.x - homeTipX) / layout.scale;
+  const rawDySvg = (targetPos.y - homeTipY) / layout.scale;
+
+  // Natural ergonomic wrist pivot + subtle fixed-length finger angle (pure rotation, zero scaling)
+  let wristDeg = 0;
+  let knuckleDeg = 0;
+
+  if (fingerId.endsWith('thumb')) {
+    // Thumb swings slightly inward toward the spacebar while the hand lowers slightly
+    wristDeg = spec.hand === 'left' ? 3 : -3;
+    knuckleDeg = spec.hand === 'left' ? 9 : -9;
+  } else {
+    // Lateral reach causes a gentle natural wrist turn + slight finger abduction
+    wristDeg = Math.max(-13, Math.min(13, rawDxSvg * 0.14));
+    knuckleDeg = Math.max(-9, Math.min(9, rawDxSvg * 0.11));
+
+    // Slight additional wrist tilt when reaching down to bottom-row outer keys (Shift / ? / Z)
+    if (rawDySvg > 25 && Math.abs(rawDxSvg) > 20) {
+      wristDeg += rawDxSvg < 0 ? -3.5 : 3.5;
+    }
+  }
+
+  // 1. Rotate fingertip around its knuckle by knuckleDeg (preserves exact finger length)
+  const afterKnuckle = rotatePoint2D(spec.tx, spec.ty, spec.kx, spec.ky, knuckleDeg);
+
+  // 2. Rotate that fingertip around the wrist by wristDeg
+  const afterWrist = rotatePoint2D(afterKnuckle.x, afterKnuckle.y, wrist.wx, wrist.wy, wristDeg);
+
+  // 3. Solve exact whole-hand translation (dx, dy) so the rotated fingertip hits targetPos dead-center
+  const handDx = targetPos.x - (layout.left + afterWrist.x * layout.scale);
+  const handDy = targetPos.y - (layout.top + afterWrist.y * layout.scale);
+
+  handSvg.classList.add('hand-reaching');
+  handSvg.style.transform = `translate(${handDx.toFixed(2)}px, ${handDy.toFixed(2)}px) rotate(${wristDeg.toFixed(2)}deg)`;
 
   fingerEl.classList.add('finger-reaching');
-  fingerEl.style.transform = `rotate(${angleDeg.toFixed(2)}deg) scaleY(${scaleY.toFixed(3)})`;
-
-  const pad = fingerEl.querySelector('.fingertip-pad');
-  if (pad) {
-    pad.style.transformBox = 'fill-box';
-    pad.style.transformOrigin = 'center';
-    pad.style.transform = `scaleY(${(1 / scaleY).toFixed(3)})`;
-  }
+  fingerEl.style.transform = `rotate(${knuckleDeg.toFixed(2)}deg)`;
 }
 
-function resetAllFingersToHome() {
+function resetAllHandsToHome() {
+  document.querySelectorAll('.hand-svg').forEach(handSvg => {
+    handSvg.classList.remove('hand-reaching');
+    handSvg.style.transform = 'translate(0px, 0px) rotate(0deg)';
+  });
+
   document.querySelectorAll('.finger-articulator').forEach(fingerEl => {
     fingerEl.classList.remove('finger-reaching');
-    fingerEl.style.transform = 'rotate(0deg) scaleY(1)';
-    const pad = fingerEl.querySelector('.fingertip-pad');
-    if (pad) {
-      pad.style.transform = 'scaleY(1)';
-    }
+    fingerEl.style.transform = 'rotate(0deg)';
   });
 }
 
@@ -792,7 +846,7 @@ function renderPrompt() {
 }
 
 /* ==========================================================================
-   PROGRESSIVE HINT DELAY -> GRADUAL ORANGE KEY FADE -> GRADUAL FINGER REACH
+   PROGRESSIVE HINT DELAY -> GRADUAL ORANGE KEY FADE -> WHOLE-HAND REACH
    ========================================================================== */
 function getLevelHintTimings() {
   // Starts at 3.0s delay & 3.2s orange fade on Level 1, growing slower each level
@@ -805,7 +859,7 @@ function clearKeyHighlights() {
   clearTimeout(state.hintTimerId);
   clearTimeout(state.fingerTimerId);
   document.querySelectorAll('.key.hint-orange').forEach(k => k.classList.remove('hint-orange'));
-  resetAllFingersToHome();
+  resetAllHandsToHome();
 }
 
 function scheduleHintTimer() {
@@ -819,12 +873,12 @@ function scheduleHintTimer() {
     if (state.isPaused) return;
     const reachTargets = highlightExpectedKeys();
 
-    // Once the key has finished getting highlighted in orange, reach the fingertip toward it
+    // Once the key finishes glowing orange, glide the whole hand so the fingertip lands on the key
     state.fingerTimerId = setTimeout(() => {
       if (state.isPaused) return;
       positionHandsOnHomeKeys();
       reachTargets.forEach(({ finger, code }) => {
-        reachFingerToKey(finger, code);
+        reachHandToKey(finger, code);
       });
     }, fadeMs);
   }, delayMs);
