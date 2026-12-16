@@ -22,14 +22,21 @@ const state = {
   lastResumeTimestamp: null,
   isPaused: true,
   hintTimerId: null,
+  fingerTimerId: null,
   hudTimerId: null,
-  demoIntervalId: null
+  demoIntervalId: null,
+
+  // Measured hand-to-keyboard coordinate frames
+  handLayouts: {
+    left: null,
+    right: null
+  }
 };
 
 /* ==========================================================================
-   14-LEVEL CURRICULUM DEFINITIONS
+   14-LEVEL CURRICULUM (LETTERS ONLY UNTIL SPECIAL KEYS ARE INTRODUCED)
    ========================================================================== */
-const HOME_LETTERS = ['a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l', ';'];
+const HOME_LETTERS = ['a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l'];
 const TOP_LETTERS = ['q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p'];
 const BOTTOM_LETTERS = ['z', 'x', 'c', 'v', 'b', 'n', 'm'];
 
@@ -101,10 +108,10 @@ const COMMA_SENTENCES = [
 const LEVELS = [
   {
     name: 'Home Row Letters',
-    banner: 'Keep your fingers on the home row and type each letter.',
+    banner: 'Keep your fingers resting on the home keys and type each letter.',
     visibleRows: ['home'],
     maxMistakes: 3,
-    maxAvgSecPerStroke: 4.0,
+    maxAvgSecPerStroke: 4.5,
     buildPrompts: () => pickRandom(HOME_LETTERS, 16)
   },
   {
@@ -112,23 +119,23 @@ const LEVELS = [
     banner: 'Type each home-row word.',
     visibleRows: ['home'],
     maxMistakes: 4,
-    maxAvgSecPerStroke: 3.8,
+    maxAvgSecPerStroke: 4.3,
     buildPrompts: () => shuffle([...HOME_CVC, ...pickRandom(HOME_CVC, 3)])
   },
   {
     name: 'Home + Top Row Letters',
-    banner: 'Reach up to the top row and return to the home row.',
+    banner: 'Reach up to the top row and return your fingers to the home row.',
     visibleRows: ['home', 'top'],
     maxMistakes: 4,
-    maxAvgSecPerStroke: 3.8,
-    buildPrompts: () => pickRandom([...HOME_LETTERS.slice(0, 9), ...TOP_LETTERS], 18)
+    maxAvgSecPerStroke: 4.3,
+    buildPrompts: () => pickRandom([...HOME_LETTERS, ...TOP_LETTERS], 18)
   },
   {
     name: 'Home + Top Row Words',
     banner: 'Type short words using the home row and top row.',
     visibleRows: ['home', 'top'],
     maxMistakes: 5,
-    maxAvgSecPerStroke: 3.6,
+    maxAvgSecPerStroke: 4.1,
     buildPrompts: () => pickRandom(HOME_TOP_CVC, 12)
   },
   {
@@ -136,15 +143,15 @@ const LEVELS = [
     banner: 'Practice letters from the top, home, and bottom rows.',
     visibleRows: ['home', 'top', 'bottom'],
     maxMistakes: 5,
-    maxAvgSecPerStroke: 3.6,
-    buildPrompts: () => pickRandom([...HOME_LETTERS.slice(0, 9), ...TOP_LETTERS, ...BOTTOM_LETTERS], 20)
+    maxAvgSecPerStroke: 4.1,
+    buildPrompts: () => pickRandom([...HOME_LETTERS, ...TOP_LETTERS, ...BOTTOM_LETTERS], 20)
   },
   {
     name: 'All Three Rows: CVC Words',
     banner: 'Type 3-letter words using all three rows.',
     visibleRows: ['home', 'top', 'bottom'],
     maxMistakes: 5,
-    maxAvgSecPerStroke: 3.5,
+    maxAvgSecPerStroke: 4.0,
     buildPrompts: () => pickRandom(ALL_CVC, 12)
   },
   {
@@ -152,7 +159,7 @@ const LEVELS = [
     banner: 'Type longer 4 to 6 letter words smoothly.',
     visibleRows: ['home', 'top', 'bottom'],
     maxMistakes: 6,
-    maxAvgSecPerStroke: 3.4,
+    maxAvgSecPerStroke: 3.9,
     buildPrompts: () => pickRandom(WORDS_4_TO_6, 10)
   },
   {
@@ -160,7 +167,7 @@ const LEVELS = [
     banner: 'Use your thumb on the Spacebar between words.',
     visibleRows: ['home', 'top', 'bottom', 'space'],
     maxMistakes: 6,
-    maxAvgSecPerStroke: 3.5,
+    maxAvgSecPerStroke: 4.0,
     popup: {
       title: 'Meet the Space Key!',
       text: 'The long bar at the bottom of your keyboard is the Space key. Tap it once with your thumb to put a space between words.',
@@ -173,7 +180,7 @@ const LEVELS = [
     banner: 'Press Backspace to erase the red letters, then type the right ones!',
     visibleRows: ['home', 'top', 'bottom', 'number', 'space'],
     maxMistakes: 5,
-    maxAvgSecPerStroke: 4.0,
+    maxAvgSecPerStroke: 4.4,
     isBackspaceLevel: true,
     popup: {
       title: 'Meet the Backspace Key!',
@@ -200,7 +207,7 @@ const LEVELS = [
     banner: 'Hold Shift to capitalize the first letter of each name or place.',
     visibleRows: ['home', 'top', 'bottom', 'number', 'space'],
     maxMistakes: 6,
-    maxAvgSecPerStroke: 4.0,
+    maxAvgSecPerStroke: 4.4,
     popup: {
       title: 'Capital Letters & The Shift Key',
       text: 'Capital letters belong at the beginning of names of people and places. Hold down a Shift key while pressing the first letter to make it a capital letter!',
@@ -213,7 +220,7 @@ const LEVELS = [
     banner: 'Start each sentence with a capital letter and end with a period (.).',
     visibleRows: ['home', 'top', 'bottom', 'number', 'space'],
     maxMistakes: 7,
-    maxAvgSecPerStroke: 4.0,
+    maxAvgSecPerStroke: 4.4,
     popup: {
       title: 'Starting & Ending Sentences',
       text: 'Capital letters also belong at the very beginning of every sentence, and sentences end with a period. Find the period key on the bottom row to the right of M.',
@@ -223,13 +230,13 @@ const LEVELS = [
   },
   {
     name: 'Question Marks',
-    banner: 'Hold Shift + / to type a question mark (?) at the end.',
+    banner: 'Hold Shift + ? to type a question mark (?) at the end.',
     visibleRows: ['home', 'top', 'bottom', 'number', 'space'],
     maxMistakes: 7,
-    maxAvgSecPerStroke: 4.2,
+    maxAvgSecPerStroke: 4.6,
     popup: {
       title: 'Asking Questions with ?',
-      text: 'Questions end with a question mark. Hold down the Shift key and press the slash key (/) on the bottom right to type a question mark!',
+      text: 'Questions end with a question mark. Hold down the Shift key and press the question mark key on the bottom right to type a question mark!',
       demoType: 'question'
     },
     buildPrompts: () => pickRandom(QUESTION_SENTENCES, 6)
@@ -239,7 +246,7 @@ const LEVELS = [
     banner: 'Hold Shift + 1 to type an exclamation point (!).',
     visibleRows: ['home', 'top', 'bottom', 'number', 'space'],
     maxMistakes: 7,
-    maxAvgSecPerStroke: 4.2,
+    maxAvgSecPerStroke: 4.6,
     popup: {
       title: 'Showing Excitement with !',
       text: 'Exciting sentences end with an exclamation point. Hold down Shift and press the number 1 key at the top left to type an exclamation point!',
@@ -252,7 +259,7 @@ const LEVELS = [
     banner: 'Press the comma key (,) for short pauses inside a sentence.',
     visibleRows: ['home', 'top', 'bottom', 'number', 'space'],
     maxMistakes: 8,
-    maxAvgSecPerStroke: 4.2,
+    maxAvgSecPerStroke: 4.6,
     popup: {
       title: 'Pausing with Commas (,)',
       text: 'A comma shows a quick pause between items in a list or parts of a sentence. Find the comma key right next to M on the bottom row!',
@@ -261,6 +268,120 @@ const LEVELS = [
     buildPrompts: () => pickRandom(COMMA_SENTENCES, 5)
   }
 ];
+
+/* ==========================================================================
+   FINGER GEOMETRY FOR EXACT HOME-KEY RESTING & REACHING
+   ========================================================================== */
+const FINGER_SPECS = {
+  'L-pinky':  { hand: 'left',  kx: 36,  ky: 138, restLen: 80 },
+  'L-ring':   { hand: 'left',  kx: 82,  ky: 128, restLen: 86 },
+  'L-middle': { hand: 'left',  kx: 130, ky: 124, restLen: 90 },
+  'L-index':  { hand: 'left',  kx: 178, ky: 130, restLen: 84 },
+  'L-thumb':  { hand: 'left',  kx: 212, ky: 185, restLen: 66.7 },
+
+  'R-thumb':  { hand: 'right', kx: 88,  ky: 185, restLen: 66.7 },
+  'R-index':  { hand: 'right', kx: 122, ky: 130, restLen: 84 },
+  'R-middle': { hand: 'right', kx: 170, ky: 124, restLen: 90 },
+  'R-ring':   { hand: 'right', kx: 218, ky: 128, restLen: 86 },
+  'R-pinky':  { hand: 'right', kx: 264, ky: 138, restLen: 80 }
+};
+
+function getKeyCenterRelToKeyboard(code) {
+  const kb = document.getElementById('keyboard');
+  const keyEl = document.querySelector(`.key[data-code="${code}"]`);
+  if (!kb || !keyEl) return null;
+
+  const kbRect = kb.getBoundingClientRect();
+  const keyRect = keyEl.getBoundingClientRect();
+  return {
+    x: (keyRect.left - kbRect.left) + keyRect.width / 2,
+    y: (keyRect.top - kbRect.top) + keyRect.height / 2
+  };
+}
+
+/**
+ * Dynamically positions and scales both transparent SVG hands so that
+ * at rest, every fingertip sits dead-center on its home key (A,S,D,F and J,K,L,;).
+ */
+function positionHandsOnHomeKeys() {
+  const leftSvg = document.getElementById('left-hand-svg');
+  const rightSvg = document.getElementById('right-hand-svg');
+  if (!leftSvg || !rightSvg) return;
+
+  const posA = getKeyCenterRelToKeyboard('KeyA');
+  const posF = getKeyCenterRelToKeyboard('KeyF');
+  if (posA && posF && posF.x > posA.x) {
+    // In Left Hand SVG: A tip is (34, 58), F tip is (178, 46) -> span = 144 SVG units
+    const scaleL = (posF.x - posA.x) / 144;
+    const leftX = posA.x - 34 * scaleL;
+    const leftY = posA.y - 58 * scaleL;
+
+    leftSvg.style.width = `${300 * scaleL}px`;
+    leftSvg.style.height = `${265 * scaleL}px`;
+    leftSvg.style.left = `${leftX}px`;
+    leftSvg.style.top = `${leftY}px`;
+    state.handLayouts.left = { left: leftX, top: leftY, scale: scaleL };
+  }
+
+  const posJ = getKeyCenterRelToKeyboard('KeyJ');
+  const posSemi = getKeyCenterRelToKeyboard('Semicolon');
+  if (posJ && posSemi && posSemi.x > posJ.x) {
+    // In Right Hand SVG: J tip is (122, 46), ; tip is (266, 58) -> span = 144 SVG units
+    const scaleR = (posSemi.x - posJ.x) / 144;
+    const rightX = posJ.x - 122 * scaleR;
+    const rightY = posJ.y - 46 * scaleR;
+
+    rightSvg.style.width = `${300 * scaleR}px`;
+    rightSvg.style.height = `${265 * scaleR}px`;
+    rightSvg.style.left = `${rightX}px`;
+    rightSvg.style.top = `${rightY}px`;
+    state.handLayouts.right = { left: rightX, top: rightY, scale: scaleR };
+  }
+}
+
+/**
+ * Smoothly pivots and extends the specified finger from its knuckle
+ * so its fingertip pad reaches onto the center of targetKeyCode.
+ */
+function reachFingerToKey(fingerId, targetKeyCode) {
+  const spec = FINGER_SPECS[fingerId];
+  const fingerEl = document.querySelector(`.finger-articulator[data-finger="${fingerId}"]`);
+  if (!spec || !fingerEl) return;
+
+  const layout = state.handLayouts[spec.hand];
+  const targetPos = getKeyCenterRelToKeyboard(targetKeyCode);
+  if (!layout || !targetPos) return;
+
+  const tx = (targetPos.x - layout.left) / layout.scale;
+  const ty = (targetPos.y - layout.top) / layout.scale;
+
+  const dx = tx - spec.kx;
+  const dy = ty - spec.ky;
+  const targetLen = Math.hypot(dx, dy);
+  const angleDeg = Math.atan2(dx, -dy) * (180 / Math.PI);
+  const scaleY = Math.max(0.65, targetLen / spec.restLen);
+
+  fingerEl.classList.add('finger-reaching');
+  fingerEl.style.transform = `rotate(${angleDeg.toFixed(2)}deg) scaleY(${scaleY.toFixed(3)})`;
+
+  const pad = fingerEl.querySelector('.fingertip-pad');
+  if (pad) {
+    pad.style.transformBox = 'fill-box';
+    pad.style.transformOrigin = 'center';
+    pad.style.transform = `scaleY(${(1 / scaleY).toFixed(3)})`;
+  }
+}
+
+function resetAllFingersToHome() {
+  document.querySelectorAll('.finger-articulator').forEach(fingerEl => {
+    fingerEl.classList.remove('finger-reaching');
+    fingerEl.style.transform = 'rotate(0deg) scaleY(1)';
+    const pad = fingerEl.querySelector('.fingertip-pad');
+    if (pad) {
+      pad.style.transform = 'scaleY(1)';
+    }
+  });
+}
 
 /* ==========================================================================
    INITIALIZATION & ROSTER LOADING
@@ -275,7 +396,6 @@ async function loadRoster() {
   const statusEl = document.getElementById('roster-status');
   const accountBtn = document.getElementById('btn-choose-account');
 
-  // Load cached roster immediately if present while fetching fresh data
   const cached = localStorage.getItem(LS_ROSTER_CACHE);
   if (cached) {
     try {
@@ -315,6 +435,9 @@ function normalizeTeacher(rawClass) {
 function showScreen(screenId) {
   document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
   document.getElementById(screenId).classList.add('active');
+  if (screenId === 'screen-game') {
+    requestAnimationFrame(positionHandsOnHomeKeys);
+  }
 }
 
 /* ==========================================================================
@@ -358,13 +481,11 @@ function bindUIEvents() {
     }
   });
 
-  // Toggle keyboard labels uppercase / lowercase (default lowercase)
   document.getElementById('btn-toggle-case').addEventListener('click', () => {
     state.lowercaseKeys = !state.lowercaseKeys;
     updateKeyboardLabels();
   });
 
-  // Toggle transparent floating hands visibility
   document.getElementById('btn-toggle-hands').addEventListener('click', () => {
     state.handsHidden = !state.handsHidden;
     const overlay = document.getElementById('hands-overlay');
@@ -373,7 +494,6 @@ function bindUIEvents() {
     btn.textContent = state.handsHidden ? 'SHOW HANDS' : 'HIDE HANDS';
   });
 
-  // Lesson popup buttons
   document.getElementById('btn-read-aloud').addEventListener('click', () => {
     const title = document.getElementById('lesson-title').textContent;
     const body = document.getElementById('lesson-body').textContent;
@@ -388,7 +508,6 @@ function bindUIEvents() {
     scheduleHintTimer();
   });
 
-  // Level completion modal buttons
   document.getElementById('btn-result-menu').addEventListener('click', () => {
     document.getElementById('modal-complete').classList.add('hidden');
     if (state.mode === 'account' && state.selectedTeacher) {
@@ -409,9 +528,13 @@ function bindUIEvents() {
     startLevel(nextIdx);
   });
 
-  // Physical keyboard listener
   window.addEventListener('keydown', handleKeyDown);
   window.addEventListener('keyup', handleKeyUp);
+  window.addEventListener('resize', () => {
+    if (document.getElementById('screen-game').classList.contains('active')) {
+      positionHandsOnHomeKeys();
+    }
+  });
 }
 
 function getUniqueTeachers() {
@@ -499,7 +622,6 @@ function buildProperNounPrompts() {
   const custom = new Set();
 
   if (state.currentStudent) {
-    // Student's own first & last name parts (< 9 letters)
     const nameParts = `${state.currentStudent.first} ${state.currentStudent.last}`
       .split(/[\s-]+/)
       .map(w => w.replace(/[^A-Za-z]/g, ''));
@@ -510,7 +632,6 @@ function buildProperNounPrompts() {
       }
     });
 
-    // Portion of class column before ' - ' and before any '/'
     const rawClass = String(state.currentStudent.className || '');
     const beforeDash = rawClass.split(' - ')[0].trim();
     const beforeSlash = beforeDash.split('/')[0].trim().replace(/[^A-Za-z]/g, '');
@@ -521,7 +642,6 @@ function buildProperNounPrompts() {
 
   const pool = [...custom, ...BASE_PROPER_NOUNS.filter(n => n.length < 9)];
   const uniquePool = Array.from(new Set(pool));
-  // Ensure student's custom names always appear in the level
   const guaranteed = Array.from(custom);
   const filler = pickRandom(
     uniquePool.filter(w => !custom.has(w)),
@@ -548,10 +668,8 @@ function startLevel(levelIndex) {
   state.lastResumeTimestamp = null;
   state.isPaused = true;
 
-  // Set up first prompt
   loadPromptItem(0);
 
-  // Update HUD badges
   const userLabel = state.currentStudent
     ? `${state.currentStudent.first} ${state.currentStudent.last.charAt(0)}`
     : 'Guest';
@@ -559,7 +677,6 @@ function startLevel(levelIndex) {
   document.getElementById('hud-level-badge').textContent = `Level ${state.levelIndex + 1}`;
   document.getElementById('level-instruction-banner').textContent = level.banner;
 
-  // Fade rows not active in this level
   document.querySelectorAll('.kb-row').forEach(rowEl => {
     const rowName = rowEl.dataset.row;
     rowEl.classList.toggle('row-faded', !level.visibleRows.includes(rowName));
@@ -571,7 +688,6 @@ function startLevel(levelIndex) {
 
   state.hudTimerId = setInterval(updateHUD, 250);
 
-  // Show instructional popup for Levels 8–14 before starting clock
   if (level.popup) {
     showLessonModal(level.popup);
   } else {
@@ -602,7 +718,6 @@ function renderPrompt() {
 
   const target = getCurrentTargetText();
 
-  // Render already-typed portion of target
   for (let i = 0; i < state.charIdx; i++) {
     const span = document.createElement('span');
     span.className = 'p-char done' + (target[i] === ' ' ? ' space-char' : '');
@@ -610,7 +725,6 @@ function renderPrompt() {
     container.appendChild(span);
   }
 
-  // If Level 9 has red wrong letters waiting to be backspaced
   if (state.wrongTail.length > 0) {
     for (let j = 0; j < state.wrongTail.length; j++) {
       const span = document.createElement('span');
@@ -621,7 +735,6 @@ function renderPrompt() {
     return;
   }
 
-  // Render current target character and remaining characters
   for (let i = state.charIdx; i < target.length; i++) {
     const span = document.createElement('span');
     const isCurrent = i === state.charIdx;
@@ -633,54 +746,76 @@ function renderPrompt() {
 }
 
 /* ==========================================================================
-   3-SECOND DELAY -> GRADUAL BRIGHT ORANGE KEY HIGHLIGHT
+   PROGRESSIVE HINT DELAY -> GRADUAL ORANGE KEY FADE -> GRADUAL FINGER REACH
    ========================================================================== */
+function getLevelHintTimings() {
+  // Starts at 3.0s delay & 3.2s orange fade on Level 1, growing slower each level
+  const delayMs = 3000 + state.levelIndex * 450;
+  const fadeMs = 3200 + state.levelIndex * 350;
+  return { delayMs, fadeMs };
+}
+
 function clearKeyHighlights() {
   clearTimeout(state.hintTimerId);
+  clearTimeout(state.fingerTimerId);
   document.querySelectorAll('.key.hint-orange').forEach(k => k.classList.remove('hint-orange'));
-  document.querySelectorAll('.hand-part.finger-hint').forEach(f => f.classList.remove('finger-hint'));
+  resetAllFingersToHome();
 }
 
 function scheduleHintTimer() {
   clearKeyHighlights();
   if (state.isPaused) return;
 
+  const { delayMs, fadeMs } = getLevelHintTimings();
+  document.documentElement.style.setProperty('--hint-fade-duration', `${fadeMs}ms`);
+
   state.hintTimerId = setTimeout(() => {
     if (state.isPaused) return;
-    highlightExpectedKeys();
-  }, 3000);
+    const reachTargets = highlightExpectedKeys();
+
+    // Once the key has finished getting highlighted in orange, reach the fingertip toward it
+    state.fingerTimerId = setTimeout(() => {
+      if (state.isPaused) return;
+      positionHandsOnHomeKeys();
+      reachTargets.forEach(({ finger, code }) => {
+        reachFingerToKey(finger, code);
+      });
+    }, fadeMs);
+  }, delayMs);
 }
 
 function highlightExpectedKeys() {
+  const reachTargets = [];
+
   if (state.wrongTail.length > 0) {
     const bsKey = document.querySelector('.key[data-code="Backspace"]');
     if (bsKey) bsKey.classList.add('hint-orange');
-    highlightFinger('R-pinky');
-    return;
+    reachTargets.push({ finger: 'R-pinky', code: 'Backspace' });
+    return reachTargets;
   }
 
   const target = getCurrentTargetText();
   const expectedChar = target[state.charIdx];
-  if (!expectedChar) return;
+  if (!expectedChar) return reachTargets;
 
   const mapping = getKeyMappingForChar(expectedChar);
   if (mapping.code) {
     const keyEl = document.querySelector(`.key[data-code="${mapping.code}"]`);
     if (keyEl) keyEl.classList.add('hint-orange');
+    if (mapping.finger) {
+      reachTargets.push({ finger: mapping.finger, code: mapping.code });
+    }
   }
+
   if (mapping.needsShift) {
     const shiftCode = mapping.hand === 'left' ? 'ShiftRight' : 'ShiftLeft';
+    const shiftFinger = mapping.hand === 'left' ? 'R-pinky' : 'L-pinky';
     const shiftEl = document.querySelector(`.key[data-code="${shiftCode}"]`);
     if (shiftEl) shiftEl.classList.add('hint-orange');
+    reachTargets.push({ finger: shiftFinger, code: shiftCode });
   }
-  if (mapping.finger) {
-    highlightFinger(mapping.finger);
-  }
-}
 
-function highlightFinger(fingerName) {
-  const fingerEl = document.querySelector(`.hand-part[data-finger="${fingerName}"]`);
-  if (fingerEl) fingerEl.classList.add('finger-hint');
+  return reachTargets;
 }
 
 /* ==========================================================================
@@ -690,7 +825,6 @@ function handleKeyDown(e) {
   if (!document.getElementById('screen-game').classList.contains('active')) return;
   if (state.isPaused) return;
 
-  // Ignore standalone modifier presses so Shift doesn't count as a mistake
   if (['Shift', 'Control', 'Alt', 'Meta', 'CapsLock', 'Tab'].includes(e.key)) {
     flashPhysicalKey(e.code, 'key-pressed');
     return;
@@ -700,7 +834,6 @@ function handleKeyDown(e) {
     e.preventDefault();
   }
 
-  // Case 1: Level 9 requires Backspace to erase red wrong letters
   if (state.wrongTail.length > 0) {
     if (e.key === 'Backspace') {
       playCorrectTone();
@@ -716,7 +849,6 @@ function handleKeyDown(e) {
     return;
   }
 
-  // Case 2: Standard character matching
   const target = getCurrentTargetText();
   const expectedChar = target[state.charIdx];
 
@@ -813,8 +945,8 @@ function playCorrectTone() {
     const osc = audioCtx.createOscillator();
     const gain = audioCtx.createGain();
     osc.type = 'sine';
-    osc.frequency.setValueAtTime(587.33, audioCtx.currentTime); // D5
-    osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.09); // A5
+    osc.frequency.setValueAtTime(587.33, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.09);
 
     gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
     gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.14);
@@ -911,7 +1043,6 @@ async function finishLevel() {
 
   document.getElementById('modal-complete').classList.remove('hidden');
 
-  // Send data to Google Sheet ONLY when a signed-in student finishes & passes a level
   if (passed && state.mode === 'account' && state.currentStudent) {
     await saveProgressToSheet(state.currentStudent, state.levelIndex, wpm, syncEl);
   }
@@ -993,7 +1124,7 @@ function showLessonModal(popup) {
       demoEl.innerHTML = `<span>The dog runs fast</span><span class="demo-keycap">.</span>`;
     },
     question: () => {
-      demoEl.innerHTML = `<span class="demo-keycap">Shift</span> + <span class="demo-keycap">/</span> = <strong style="color:#2563eb;font-size:1.7rem">?</strong>`;
+      demoEl.innerHTML = `<span class="demo-keycap">Shift</span> + <span class="demo-keycap">?</span> = <strong style="color:#2563eb;font-size:1.7rem">?</strong>`;
     },
     exclamation: () => {
       demoEl.innerHTML = `<span class="demo-keycap">Shift</span> + <span class="demo-keycap">1</span> = <strong style="color:#2563eb;font-size:1.7rem">!</strong>`;
@@ -1024,6 +1155,18 @@ function getKeyMappingForChar(ch) {
   if (ch === ' ') {
     return { code: 'Space', needsShift: false, hand: 'right', finger: 'R-thumb' };
   }
+  if (ch === '?') {
+    return { code: 'Slash', needsShift: true, hand: 'right', finger: 'R-pinky' };
+  }
+  if (ch === '!') {
+    return { code: 'Digit1', needsShift: true, hand: 'left', finger: 'L-pinky' };
+  }
+  if (ch === '.') {
+    return { code: 'Period', needsShift: false, hand: 'right', finger: 'R-ring' };
+  }
+  if (ch === ',') {
+    return { code: 'Comma', needsShift: false, hand: 'right', finger: 'R-middle' };
+  }
 
   const fingerMap = {
     Digit1: ['left', 'L-pinky'], KeyQ: ['left', 'L-pinky'], KeyA: ['left', 'L-pinky'], KeyZ: ['left', 'L-pinky'],
@@ -1040,14 +1183,14 @@ function getKeyMappingForChar(ch) {
     KeyN: ['right', 'R-index'], KeyM: ['right', 'R-index'],
     Digit8: ['right', 'R-middle'], KeyI: ['right', 'R-middle'], KeyK: ['right', 'R-middle'], Comma: ['right', 'R-middle'],
     Digit9: ['right', 'R-ring'], KeyO: ['right', 'R-ring'], KeyL: ['right', 'R-ring'], Period: ['right', 'R-ring'],
-    Digit0: ['right', 'R-pinky'], KeyP: ['right', 'R-pinky'], Semicolon: ['right', 'R-pinky'], Slash: ['right', 'R-pinky'],
-    Quote: ['right', 'R-pinky'], Minus: ['right', 'R-pinky'], Equal: ['right', 'R-pinky']
+    Digit0: ['right', 'R-pinky'], KeyP: ['right', 'R-pinky'], Slash: ['right', 'R-pinky']
   };
 
   let matchedCode = null;
   let needsShift = false;
 
   document.querySelectorAll('.key').forEach(k => {
+    if (k.dataset.special) return;
     if (k.dataset.lower === ch) {
       matchedCode = k.dataset.code;
       needsShift = false;
