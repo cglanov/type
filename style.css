@@ -506,7 +506,7 @@ h2 {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.42;
+  opacity: 0.46;
   transition: opacity 0.3s ease;
   z-index: 5;
   overflow: visible;
@@ -516,35 +516,64 @@ h2 {
   opacity: 0;
 }
 
+/* Whole-hand smooth glide & wrist pivot */
 .hand-svg {
   position: absolute;
   overflow: visible;
   pointer-events: none;
+  transform: translate(0px, 0px) rotate(0deg);
+  transition: transform 0.36s ease-out;
+  will-change: transform;
+}
+
+.left-hand-svg {
+  transform-origin: 35% 88%;
+}
+
+.right-hand-svg {
+  transform-origin: 65% 88%;
+}
+
+.hand-svg.hand-reaching {
+  transition: transform 0.88s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hand-svg.no-transition {
+  transition: none !important;
 }
 
 .hand-part {
   fill: #38bdf8;
   stroke: #0284c7;
-  stroke-width: 3;
+  stroke-width: 2.75;
+  stroke-linejoin: round;
+  stroke-linecap: round;
   transition: fill 0.35s ease, stroke 0.35s ease;
+}
+
+.hand-crease {
+  fill: none;
+  stroke: #0369a1;
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0.45;
 }
 
 .fingertip-pad {
   fill: #e0f2fe;
   stroke: #0284c7;
-  stroke-width: 2;
+  stroke-width: 1.8;
   transition: fill 0.35s ease, stroke 0.35s ease;
 }
 
-/* Smooth return to home-key resting position */
+/* Pure rotational knuckle pivot (never scales or stretches fingers) */
 .finger-articulator {
-  transform: rotate(0deg) scaleY(1);
-  transition: transform 0.32s ease-out;
+  transform: rotate(0deg);
+  transition: transform 0.36s ease-out;
 }
 
-/* Gradual reach toward target key AFTER orange highlight finishes */
 .finger-articulator.finger-reaching {
-  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.88s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .finger-articulator.finger-reaching .finger-body {
