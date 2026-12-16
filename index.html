@@ -233,9 +233,9 @@
         <div id="hands-overlay" class="hands-overlay" aria-hidden="true">
           <svg id="hands-svg" class="hands-svg">
             <!-- Left Hand Procedural Rig -->
-            <g id="left-hand-rig">
-              <path id="left-palm-path" class="hand-part hand-palm" />
-              <path id="left-palm-crease" class="hand-crease" />
+            <g class="left-hand-rig">
+              <path class="hand-part hand-palm left-palm-path" />
+              <path class="hand-crease left-palm-crease" />
 
               <g class="finger-rig" data-finger="L-pinky">
                 <path class="hand-part finger-body" />
@@ -265,9 +265,9 @@
             </g>
 
             <!-- Right Hand Procedural Rig -->
-            <g id="right-hand-rig">
-              <path id="right-palm-path" class="hand-part hand-palm" />
-              <path id="right-palm-crease" class="hand-crease" />
+            <g class="right-hand-rig">
+              <path class="hand-part hand-palm right-palm-path" />
+              <path class="hand-crease right-palm-crease" />
 
               <g class="finger-rig" data-finger="R-thumb">
                 <path class="hand-part finger-body" />
@@ -306,15 +306,28 @@
     </button>
   </section>
 
-  <!-- MODAL 1: Instructional Popup (Levels 8–16) -->
+  <!-- MODAL 1: Live Interactive Demonstration Popup (Levels 8–16) -->
   <div id="modal-lesson" class="modal-backdrop hidden" role="dialog" aria-modal="true">
-    <div class="modal-card">
-      <h2 id="lesson-title">New Key Unlocked!</h2>
-      <p id="lesson-body" class="lesson-text"></p>
-      <div id="lesson-demo" class="lesson-demo"></div>
+    <div class="modal-card demo-modal-card">
+      <div class="demo-modal-header">
+        <span class="demo-live-badge">Watch How It Works</span>
+        <h2 id="lesson-title">New Key Unlocked!</h2>
+        <p id="lesson-body" class="lesson-text demo-lesson-caption"></p>
+      </div>
+
+      <div id="demo-step-callout" class="demo-step-callout">Watch the hands move to press the highlighted key</div>
+
+      <!-- Shrunken Live Miniature of the Normal Game Screen -->
+      <div id="lesson-demo-viewport" class="lesson-demo-viewport">
+        <div id="lesson-demo-stage" class="lesson-demo-stage"></div>
+      </div>
+
       <div class="modal-actions">
         <button id="btn-read-aloud" class="chunky-btn btn-accent">
           🔊 Read Aloud
+        </button>
+        <button id="btn-replay-demo" class="chunky-btn btn-neutral">
+          ↻ Replay
         </button>
         <button id="btn-start-lesson" class="chunky-btn btn-primary">
           Start Level!
